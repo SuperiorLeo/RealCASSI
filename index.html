@@ -114,19 +114,19 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-4">Real-world comparisons</h2>
-        <p class="figcap" style="text-align:center; margin-bottom:1rem;">Drag each slider: left is a baseline, right is RealCASSI (Ours). Each scene is paired with a different baseline. All reconstructed HSIs are reprojected into sRGB using a unified process.</p>
+        <p class="figcap" style="text-align:center; margin-bottom:1rem;"><strong>Reference</strong> &mdash; RGB photographs of the same five scenes, not spatially aligned with the reconstructions.</p>
       </div>
     </div>
-    <p class="figcap" style="text-align:center; margin-bottom:.7rem;"><strong>Reference RGB</strong> &mdash; RGB photographs of the same five scenes, in the same order as the sliders below. They are not spatially registered to the reconstructions, and full-scene ground-truth HSIs are unavailable, so use them only as a colour and content reference.</p>
     <div class="five-grid ref-row">
-      <img src="assets/images/ref_s1.webp" width="360" height="360" alt="Reference RGB, scene 1">
-      <img src="assets/images/ref_s2.webp" width="360" height="360" alt="Reference RGB, scene 2">
-      <img src="assets/images/ref_s3.webp" width="360" height="360" alt="Reference RGB, scene 3">
-      <img src="assets/images/ref_s4.webp" width="360" height="360" alt="Reference RGB, scene 4">
-      <img src="assets/images/ref_s5.webp" width="360" height="360" alt="Reference RGB, scene 5">
+      <div class="slide-block"><div class="slide-label">Scene 1</div><img src="assets/images/ref_s1.webp" width="360" height="360" alt="Reference RGB, scene 1"></div>
+      <div class="slide-block"><div class="slide-label">Scene 2</div><img src="assets/images/ref_s2.webp" width="360" height="360" alt="Reference RGB, scene 2"></div>
+      <div class="slide-block"><div class="slide-label">Scene 3</div><img src="assets/images/ref_s3.webp" width="360" height="360" alt="Reference RGB, scene 3"></div>
+      <div class="slide-block"><div class="slide-label">Scene 4</div><img src="assets/images/ref_s4.webp" width="360" height="360" alt="Reference RGB, scene 4"></div>
+      <div class="slide-block"><div class="slide-label">Scene 5</div><img src="assets/images/ref_s5.webp" width="360" height="360" alt="Reference RGB, scene 5"></div>
     </div>
 
-    <div class="five-grid" style="margin-top:1.9rem;">
+    <p class="figcap" style="text-align:center; margin:1.9rem 0 .7rem;">Drag each slider: left is a baseline, right is RealCASSI (Ours). Each scene is paired with a different baseline. All reconstructed HSIs are reprojected into sRGB using a unified process.</p>
+    <div class="five-grid">
       <div class="slide-block">
         <div class="slide-label">TSA-Net &harr; Ours</div>
         <div class="twentytwenty-container"><div class="video"><img src="assets/images/real_s1_tsanet.webp" width="560" height="560" alt="TSA-Net reconstruction, scene 1"></div><div class="video"><img src="assets/images/real_s1_ours.webp" width="560" height="560" alt="Ours reconstruction, scene 1"></div></div>

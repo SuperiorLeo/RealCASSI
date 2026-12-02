@@ -243,3 +243,13 @@ Benchmark
   twentytwenty slider. Layout and text by the RealCASSI authors."), matching what the
   page actually uses. Earlier notes in this document still describe the original
   any2bokeh-derived plan; they are kept as history.
+## Revision 2026-12-02 (v8): captions sit on top of the block they describe
+
+- Each caption now belongs to the row under it: `Reference — RGB photographs of the
+  same five scenes, not spatially aligned with the reconstructions.` sits directly
+  above the reference row, and the `Drag each slider …` sentence (including *All
+  reconstructed HSIs are reprojected into sRGB using a unified process.*) sits directly
+  above the slider row. Previously both sat above the reference row, which read as if
+  they described the reference images.
+- The reference tiles gained `Scene 1–5` labels so the column mapping to the slider
+  labels is explicit.
