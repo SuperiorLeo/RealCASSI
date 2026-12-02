@@ -28,6 +28,7 @@
     .twentytwenty-container .video { display: block; }
     .twentytwenty-container .video img { display: block; width: 100%; height: auto; }
     .five-grid, .bench-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
+    .ref-row img { display: block; width: 100%; height: auto; border-radius: 3px; }
     .five-grid .slide-label, .bench-grid .slide-label { font-size: .8rem; }
     @media (max-width: 1100px) { .five-grid, .bench-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 720px) { .five-grid, .bench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -116,7 +117,16 @@
         <p class="figcap" style="text-align:center; margin-bottom:1rem;">Drag each slider: left is a baseline, right is RealCASSI (Ours). Each scene is paired with a different baseline. Tiles are cropped from the native reconstructions, not from the paper PDF.</p>
       </div>
     </div>
-    <div class="five-grid">
+    <p class="figcap" style="text-align:center; margin-bottom:.7rem;"><strong>Reference RGB</strong> &mdash; camera sRGB of the same five scenes, in the same order as the sliders below. Full-scene ground-truth HSIs are unavailable, so these frames are the reference for colour and content.</p>
+    <div class="five-grid ref-row">
+      <img src="assets/images/ref_s1.webp" width="360" height="360" alt="Reference RGB, scene 1">
+      <img src="assets/images/ref_s2.webp" width="360" height="360" alt="Reference RGB, scene 2">
+      <img src="assets/images/ref_s3.webp" width="360" height="360" alt="Reference RGB, scene 3">
+      <img src="assets/images/ref_s4.webp" width="360" height="360" alt="Reference RGB, scene 4">
+      <img src="assets/images/ref_s5.webp" width="360" height="360" alt="Reference RGB, scene 5">
+    </div>
+
+    <div class="five-grid" style="margin-top:1.9rem;">
       <div class="slide-block">
         <div class="slide-label">TSA-Net &harr; Ours</div>
         <div class="twentytwenty-container"><div class="video"><img src="assets/images/real_s1_tsanet.webp" width="560" height="560" alt="TSA-Net reconstruction, scene 1"></div><div class="video"><img src="assets/images/real_s1_ours.webp" width="560" height="560" alt="Ours reconstruction, scene 1"></div></div>

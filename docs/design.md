@@ -221,3 +221,12 @@ Benchmark
   from `AAAI2027_RealCASSI_arxiv/main.tex` line 210, which was left untouched. Recompile
   from the updated `main.tex` and drop the new PDF in before arXiv submission, or ask
   for the PDF to be rebuilt locally.
+## Revision 2026-12-02 (v6): reference RGB row
+
+- The Real-world comparisons section now opens with a **Reference RGB** strip: the five
+  camera sRGB frames (`Final/Real/ref_RGB/{k}.png`, byte-identical to
+  `Real_World_RGB/real_rgb/scene{k}.png`) laid out on the same five-column grid as the
+  sliders below, so each column pairs reference → baseline ↔ Ours. They are kept
+  full-frame rather than cropped like the reconstructions: the camera sees a slightly
+  wider field, and cropping to 600/660 would zoom it past the reconstruction.
+- `build_real_assets.py` emits `ref_s{K}.webp` (360 px, ~10–30 KB) next to the tiles.

@@ -24,6 +24,7 @@ docs/                      design notes
 
 | Block | Files | Source |
 |---|---|---|
+| Real-world reference RGB | `ref_s{K}.webp` | camera sRGB of the five scenes, from `Final/Real/ref_RGB/{k}.png` (identical to `Real_World_RGB/real_rgb/scene{k}.png`), shown full-frame as the colour/content reference |
 | Real-world sliders | `real_s{K}_{method}.webp` | native per-method renderings in `Final/CVPR_Results/Real_World_RGB/` (and `Final/Real/PSRSCI/`), cropped with one shared window per scene |
 | Benchmark measurement sliders | `bench_s{K}_{existing,ours}.png` | tiles sliced from the paper's benchmark figure (`Sup_vis_realcassi_ben2`) |
 | Table 1 | `table1.png` | the published table, re-rendered from the paper PDF at 450 dpi (vector content, so it is a fresh rasterisation rather than a screenshot) |

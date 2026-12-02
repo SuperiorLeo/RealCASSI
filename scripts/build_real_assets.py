@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Build the real-world comparison assets from the raw result PNGs.
 
 The page used to slice these tiles out of the paper PDF (Teaser3), which produced
@@ -43,6 +43,9 @@ SIDE = 600          # crop side in source pixels
 OUT = 560           # saved tile edge
 SCENES = range(1, 6)
 
+# Camera sRGB of the same five scenes (the "Reference RGB" column of the paper figure).
+REFS = "Final/Real/ref_RGB/{k}.png"
+
 
 def crop_box(size, side=SIDE):
     """Centred square crop, snapped to the source grid."""
@@ -61,10 +64,32 @@ def main():
     ap.add_argument("--size", type=int, default=OUT)
     ap.add_argument("--format", choices=["webp", "png"], default="webp")
     ap.add_argument("--quality", type=int, default=90)
+    ap.add_argument("--ref-size", type=int, default=360)
     args = ap.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = []
+
+    # Reference RGB: the camera sRGB of each scene, used as a colour reference next
+    # to the reconstructions. Same 1:1 crop as the reconstructions would zoom in on
+    # the sample, so keep the full frame the camera saw.
+    for k in SCENES:
+        src = args.repo / REFS.format(k=k)
+        if not src.exists():
+            print(f"MISSING: {src}")
+            continue
+        with Image.open(src) as im:
+            tile = im.convert("RGB").resize((args.ref_size, args.ref_size), Image.LANCZOS)
+        out = args.out / f"ref_s{k}.webp"
+        tile.save(out, quality=args.quality, method=6)
+        manifest.append({
+            "file": out.name, "scene": k, "method": "Reference RGB",
+            "source": str(src.relative_to(args.repo)).replace("\\", "/"),
+            "w": tile.width, "h": tile.height, "bytes": out.stat().st_size,
+        })
+        print(f"{out.name:26s} {tile.width}x{tile.height} "
+              f"{out.stat().st_size // 1024:5d} KB  <- {src.name}")
+
     for k in SCENES:
         for key, label, tmpl in METHODS:
             src = args.repo / tmpl.format(k=k)
