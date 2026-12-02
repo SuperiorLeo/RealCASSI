@@ -290,3 +290,15 @@ Benchmark
   which wrapped to ten lines at 390 px); the footer's 16 px icon became a text link.
 - Affiliation line now reads *vivo BlueImage Lab, vivo Mobile Communication Co., Ltd.,
   China*.
+## Revision 2026-12-02 (v11): TL;DR removed, vertical rhythm tightened
+
+- The yellow **TL;DR** callout is gone; the hero now goes straight from the link
+  buttons to the comparisons.
+- Spacing is measured, not eyeballed: `scripts/gap_report.py` scans a full-page
+  screenshot for runs of near-white rows. Before this pass
+  the section boundaries were 125–134 px; the page is now driven by
+  `section.section { padding: 1.2rem 0 }`, `figure.fig { margin: 1rem auto }`, a 2.2 rem
+  gap before the measurement grid, and a slimmer footer, bringing every boundary to
+  ~55–73 px and the page from 9733 px to 9144 px.
+- The `.hero-body` padding dropped to `2rem 1.5rem 1.4rem` so the title does not float
+  below the navigation bar.

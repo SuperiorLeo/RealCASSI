@@ -18,10 +18,13 @@
   <style>
     html { scroll-behavior: smooth; }
     section[id], div[id] { scroll-margin-top: 56px; }
+    section.section { padding-top: 1.2rem; padding-bottom: 1.2rem; }
+    .hero-body { padding: 2rem 1.5rem 1.4rem; }
+    .footer { padding: 2rem 1.5rem 2.5rem; }
     body { font-family: "Google Sans", "Noto Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
     .hr { width: 100%; height: 1px; margin: 34px 0; background-color: #d6dbdf; }
     img { max-width: 100%; height: auto; }
-    figure.fig { margin: 1.2rem auto; text-align: center; }
+    figure.fig { margin: 1rem auto; text-align: center; }
     figure.fig img { width: 100%; }
     .figcap { font-size: .9rem; color: #4a4a4a; max-width: 1080px; margin: .5rem auto 0; text-align: left; }
     .eqimg { display: block; margin: 1rem auto; max-width: 1000px; width: 100%; }
@@ -129,16 +132,6 @@
   </div>
 </section>
 
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body is-centered has-text-centered">
-      <p style="background-color:lightgoldenrodyellow; padding:.6rem 1rem;">
-        &#128214; <strong>TL;DR</strong>: RealCASSI narrows the simulation-to-real gap in CASSI with a physically consistent degradation pipeline and a one-step diffusion-based unfolding framework.
-      </p>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="comparisons">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
@@ -179,7 +172,7 @@
       </div>
     </div>
 
-    <div class="columns is-centered has-text-centered" style="margin-top:2.8rem;">
+    <div class="columns is-centered has-text-centered" style="margin-top:2.2rem;">
       <div class="column is-four-fifths">
         <h2 class="title is-4">Synthetic Real-world CASSI Pipeline Comparisons</h2>
         <p class="figcap" style="text-align:center; margin-bottom:1rem;"><strong>Measurements</strong>: drag each slider to compare the conventional compression-only measurement (left) with the measurement produced by our synthetic real-world CASSI pipeline (right); each tile is one scene of RealCASSI-Benchmark.</p>
