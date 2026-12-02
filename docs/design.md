@@ -211,3 +211,13 @@ Benchmark
   the emulated viewport (used to verify the mobile table panning).
 - NR-IQA numbers were re-checked against Table 3 of the paper; the HTML table matches
   digit for digit and stays as HTML because it is short and fits any screen.
+## Revision 2026-12-02 (v5): new paper title
+
+- Title changed everywhere it is displayed to
+  *RealCASSI: Bridging the Simulation-to-Real Gap in Spectral Snapshot Compressive
+  Imaging with Physics-Guided One-Step Diffusion* — the `<title>`, the hero `<h1>`, the
+  BibTeX entry and the README. `docs/` keeps the earlier wording as history.
+- ⚠ The paper PDF in `assets/pdf/` still carries the previous title: it was compiled
+  from `AAAI2027_RealCASSI_arxiv/main.tex` line 210, which was left untouched. Recompile
+  from the updated `main.tex` and drop the new PDF in before arXiv submission, or ask
+  for the PDF to be rebuilt locally.

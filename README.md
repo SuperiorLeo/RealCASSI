@@ -1,7 +1,7 @@
 # RealCASSI — project page
 
-Static project page for **RealCASSI: Towards Real-world Spectral Snapshot Compressive
-Imaging with One-Step Diffusion Model** (AAAI 2027).
+Static project page for **RealCASSI: Bridging the Simulation-to-Real Gap in Spectral
+Snapshot Compressive Imaging with Physics-Guided One-Step Diffusion** (AAAI 2027).
 
 **Live page: <https://superiorleo.github.io/RealCASSI/>**
 
