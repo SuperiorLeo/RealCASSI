@@ -28,10 +28,15 @@ docs/                      design notes
 | Real-world sliders | `real_s{K}_{method}.webp` | native per-method renderings in `Final/CVPR_Results/Real_World_RGB/` (and `Final/Real/PSRSCI/`), cropped with one shared window per scene |
 | Benchmark measurement sliders | `bench_s{K}_{existing,ours}.png` | tiles sliced from the paper's benchmark figure (`Sup_vis_realcassi_ben2`) |
 | Table 1 | `table1.png` | the published table, re-rendered from the paper PDF at 450 dpi (vector content, so it is a fresh rasterisation rather than a screenshot) |
+| Real-world qualitative figure | `res_real.png` | `Fig/real_aaai.pdf` (sRGB + 466.0/594.5/648.0 nm bands), 2200 px |
 | Teasers / method / equations | `teaser.png`, `pipeline.png`, `net_full.png`, `eq_pipelines.png`, `bench_cmp.png` | rasterised from the paper figures (no native source exists) |
 
-Page order: real-world sliders → benchmark measurement sliders → teaser figure →
-benchmark section (measurement figure, Table 1, NR-IQA).
+Page order: reference RGB → real-world reconstruction sliders → synthetic-pipeline
+measurement sliders → teaser figure → abstract → method (challenge → solution) →
+benchmark (measurement figure, Table 1) → NR-IQA (table + real-world figure).
+
+Captions follow one convention: a **bold label**, a colon, then regular text
+(`**Reference**: …`, `**Pipeline comparison**: …`, `**Our solution**: …`).
 
 The quantitative table is shown as the paper's own Table 1 image, so the per-scene
 numbers and the red/pink + blue/cyan best/second-best highlights are exactly what the

@@ -34,6 +34,7 @@
     @media (max-width: 720px) { .five-grid, .bench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 520px) { .five-grid, .bench-grid { grid-template-columns: 1fr; } }
     pre { white-space: pre-wrap; word-break: break-word; }
+    .content pre { white-space: pre-wrap; word-break: break-word; overflow-x: visible; }
     .table-wrap { overflow-x: auto; }
     .table-wrap img, .table-scroll img { min-width: 720px; }
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -103,7 +104,7 @@
   <div class="container is-max-desktop">
     <div class="hero-body is-centered has-text-centered">
       <p style="background-color:lightgoldenrodyellow; padding:.6rem 1rem;">
-        &#128214; <strong>TL;DR</strong>: RealCASSI <strong>narrows</strong> the simulation-to-real gap in CASSI with a physically consistent degradation pipeline and a one-step diffusion-based unfolding framework.
+        &#128214; <strong>TL;DR</strong>: RealCASSI narrows the simulation-to-real gap in CASSI with a physically consistent degradation pipeline and a one-step diffusion-based unfolding framework.
       </p>
     </div>
   </div>
@@ -113,8 +114,8 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-4">Real-world comparisons</h2>
-        <p class="figcap" style="text-align:center; margin-bottom:1rem;"><strong>Reference</strong> &mdash; RGB photographs of the same five scenes, not spatially aligned with the reconstructions.</p>
+        <h2 class="title is-4">Real-world Reconstruction Performance Comparisons</h2>
+        <p class="figcap" style="text-align:center; margin-bottom:1rem;"><strong>Reference</strong>: RGB photographs of the same five scenes, not spatially aligned with the reconstructions.</p>
       </div>
     </div>
     <div class="five-grid ref-row">
@@ -125,7 +126,7 @@
       <div class="slide-block"><div class="slide-label">Scene 5</div><img src="assets/images/ref_s5.webp" width="360" height="360" alt="Reference RGB, scene 5"></div>
     </div>
 
-    <p class="figcap" style="text-align:center; margin:1.9rem 0 .7rem;">Drag each slider: left is a baseline, right is RealCASSI (Ours). Each scene is paired with a different baseline. All reconstructed HSIs are reprojected into sRGB using a unified process.</p>
+    <p class="figcap" style="text-align:center; margin:1.9rem 0 .7rem;"><strong>Reconstructions</strong>: drag each slider to compare a baseline (left) with RealCASSI (right); each scene is paired with a different baseline. All reconstructed HSIs are reprojected into sRGB using a unified process.</p>
     <div class="five-grid">
       <div class="slide-block">
         <div class="slide-label">TSA-Net &harr; Ours</div>
@@ -151,8 +152,8 @@
 
     <div class="columns is-centered has-text-centered" style="margin-top:2.8rem;">
       <div class="column is-four-fifths">
-        <h2 class="title is-4">Measurement comparisons</h2>
-        <p class="figcap" style="text-align:center; margin-bottom:1rem;">Drag each slider to compare the conventional compression-only measurement (left) with the RealCASSI-Benchmark measurement (right) for each scene.</p>
+        <h2 class="title is-4">Synthetic Real-world CASSI Pipeline Comparisons</h2>
+        <p class="figcap" style="text-align:center; margin-bottom:1rem;"><strong>Measurements</strong>: drag each slider to compare the conventional compression-only measurement (left) with the measurement produced by our synthetic real-world CASSI pipeline (right); each tile is one scene of RealCASSI-Benchmark.</p>
       </div>
     </div>
 
@@ -176,7 +177,7 @@
     <figure class="fig">
       <img src="assets/images/teaser.png" alt="Real-world reconstruction comparisons across methods">
       <figcaption class="figcap">
-        <strong>Real-world comparisons.</strong> All reconstructed HSIs are reprojected into sRGB using a unified process, where Ours produces markedly cleaner and more perceptually faithful results. In the absence of full-scene ground-truth HSIs, spectrometer measurements collected at selected spatial regions are used as reference spectra to evaluate spectral fidelity.
+        <strong>Real-world comparisons</strong>: all reconstructed HSIs are reprojected into sRGB using a unified process, where Ours produces markedly cleaner and more perceptually faithful results. In the absence of full-scene ground-truth HSIs, spectrometer measurements collected at selected spatial regions are used as reference spectra to evaluate spectral fidelity.
       </figcaption>
     </figure>
   </div>
@@ -206,29 +207,39 @@
     </div>
 
     <div class="content has-text-justified">
-      <h3 class="title is-5">&#9312; A physically consistent real-world degradation pipeline</h3>
       <p>
-        Conventional CASSI simulators model only the compression process under near-ideal optics and, when transferring to real systems, simply add shot noise before retraining the network. Optical blur, mask imperfections, spectral shear misalignment, and system noise are left unmodeled, which produces a clear simulation-to-real gap. Our pipeline instead chains these imaging-induced degradations into one physically grounded operator, shown in blue below.
+        The Introduction traces the simulation-to-real gap to two causes. The method follows the same order: each challenge is paired with the design that addresses it.
+      </p>
+
+      <h3 class="title is-5">&#9312; Challenge 1: incomplete coverage of real-system degradations</h3>
+      <p>
+        Existing simulated pipelines and benchmarks mainly model the compression process. When transferring to real systems, the common practice is to retrain or fine-tune with shot noise, while optical blur, mask imperfections, geometric misalignment and complex noise are neither modeled nor systematically evaluated. This pipeline&ndash;reality mismatch makes the learned inverse mapping brittle to real measurements and produces the drop observed on real scenes.
+      </p>
+      <p>
+        <strong>Our solution</strong>: a physically consistent synthetic real-world degradation pipeline. Instead of adding noise on top of an ideal compression model, we chain the imaging-induced degradations into one forward operator, shown in blue below: a wavelength-dependent PSF, mask imperfections such as soft edges and non-uniform transmission, chromatic-dispersion misalignment and warping, and signal-dependent plus system noise, followed by quantization. Being physically consistent with the real instrument, this pipeline strongly narrows the simulation-to-real gap and gives the reconstruction network a reliable data foundation.
       </p>
       <figure class="fig">
         <img src="assets/images/pipeline.png" alt="Pipeline comparison: conventional vs RealCASSI degradation">
         <figcaption class="figcap">
-          <strong>Pipeline comparison.</strong> (a) Conventional compression-only pipeline with shot-noise retraining. (b) Our synthetic real-world degradation pipeline. (c) Our pipeline simulates measurements that more closely match real CASSI systems.
+          <strong>Pipeline comparison</strong>: (a) Conventional compression-only pipeline with shot-noise retraining. (b) Our synthetic real-world degradation pipeline. (c) Our pipeline simulates measurements that more closely match real CASSI systems.
         </figcaption>
       </figure>
       <img class="eqimg" src="assets/images/eq_pipelines.png" alt="Conventional ideal CASSI model (left) and our real-world degradation pipeline (right)">
-      <p class="figcap" style="text-align:center;">Left: conventional ideal model. Right: our real-world degradation pipeline; new imaging-induced degradation terms are in blue.</p>
+      <p class="figcap" style="text-align:center;"><strong>Forward models</strong>: left, the conventional ideal CASSI model; right, our real-world degradation pipeline, where the new imaging-induced terms are in blue.</p>
 
       <div class="hr"></div>
 
-      <h3 class="title is-5">&#9313; Physics-guided generative unfolding and network</h3>
+      <h3 class="title is-5">&#9313; Challenge 2: weak priors for real-world scenes</h3>
       <p>
-        RealCASSI unfolds the reconstruction into multiple stages that alternate a learnable projection with a mixed-prior proximal update. Early stages rely mainly on the measurement prior for coarse structure; the diffusion-based physics structural prior is gradually introduced in the mid stages; the final stages adaptively fuse both priors. The Physics-Guided Structural Fusion (PGSF) module uses the physical coded mask as an encoding-strength map to calibrate spatial and spectral responses and fuse the two priors, while the physics structural prior maps the HSI to sRGB, applies a one-step Stable Diffusion model, and maps back, providing rich structure without multi-step sampling. Unfolding-aware Perceptual Optimization (UPO) further imposes DPO-style preference constraints along the trajectory to enforce progressive refinement.
+        Real-world degradations also weaken the priors that existing models rely on. Deep unfolding methods read a measurement prior from the observation itself, but under severe degradation that prior becomes unreliable. Diffusion priors trained on clean HSIs only inherit the limited diversity of available HSI data, and large-scale Stable Diffusion has so far been used either inside a transformed spectral subspace, which does not match SD&rsquo;s native sRGB statistics, or through multi-step sampling, which is expensive at inference.
+      </p>
+      <p>
+        <strong>Our solution</strong>: physics-guided generative unfolding (RealCASSI). RealCASSI unfolds the reconstruction into stages that alternate a learnable projection with a proximal update, and equips the update with two complementary priors: a measurement prior targeting compression-induced degradation and a physics structural prior compensating imaging-induced degradation. The structural prior is a one-step LoRA-fine-tuned Stable Diffusion model wrapped in a bidirectional HSI&ndash;sRGB mapping, so SD&rsquo;s sRGB statistics are used directly without multi-step sampling. The Physics-Guided Structural Fusion (PGSF) module takes the physical coded mask as an encoding-strength map that calibrates spatial and spectral responses and fuses the two priors, while Unfolding-aware Perceptual Optimization (UPO) imposes progressively stronger DPO-style preference constraints along the unfolding trajectory.
       </p>
       <figure class="fig">
         <img src="assets/images/net_full.png" alt="Overview of the RealCASSI network">
         <figcaption class="figcap">
-          <strong>Overview of RealCASSI.</strong> A physics-guided generative unfolding framework that jointly models a measurement prior and a physics structural prior with a learnable projection. (a) The network alternates learnable projection and prior steps; (b) the learnable projection block; (c) the PGSF module; and the physics structural prior built on a one-step Stable Diffusion model.
+          <strong>Overview of RealCASSI</strong>: a physics-guided generative unfolding framework that jointly models a measurement prior and a physics structural prior with a learnable projection. (a) The network alternates learnable projection and prior steps; (b) the learnable projection block; (c) the PGSF module; and the physics structural prior built on a one-step Stable Diffusion model.
         </figcaption>
       </figure>
 
@@ -253,7 +264,7 @@
     <figure class="fig">
       <img src="assets/images/bench_cmp.png" alt="Ground truth, conventional measurements, and RealCASSI-Benchmark measurements">
       <figcaption class="figcap">
-        <strong>Measurement comparison.</strong> Ground truth, measurements under the existing compression-only and real-world-degradation simulators, and measurements under our RealCASSI-Benchmark pipeline.
+        <strong>Measurement comparison</strong>: ground truth, measurements under the existing compression-only and real-world-degradation simulators, and measurements under our RealCASSI-Benchmark pipeline.
       </figcaption>
     </figure>
 
@@ -265,7 +276,7 @@
         </a>
       </div>
       <figcaption class="figcap">
-        <strong>Table 1 (from the paper).</strong> Reconstruction results of PSNR in dB (top, &uarr;), SSIM (middle, &uarr;) and SAM in &deg; (bottom, &darr;) on the 10 testing scenes of RealCASSI-Benchmark. The best and second-best results are highlighted in red/pink and blue/cyan, respectively. Click the table to open it full size; on a narrow screen, swipe sideways to pan.
+        <strong>Table 1 (from the paper)</strong>: reconstruction results of PSNR in dB (top, &uarr;), SSIM (middle, &uarr;) and SAM in &deg; (bottom, &darr;) on the 10 testing scenes of RealCASSI-Benchmark. The best and second-best results are highlighted in red/pink and blue/cyan, respectively. Click the table to open it full size; on a narrow screen, swipe sideways to pan.
       </figcaption>
     </figure>
 
@@ -296,6 +307,13 @@
       </table>
     </div>
     <p class="figcap" style="text-align:left;">Best per metric highlighted in red; values copied from the paper.</p>
+
+    <figure class="fig" style="margin-top:1.6rem;">
+      <img src="assets/images/res_real.png" alt="Real-world reconstructions of all methods in sRGB and at three representative wavelengths">
+      <figcaption class="figcap">
+        <strong>Real-world qualitative results</strong>: reconstruction results on real-world scenes, including three representative wavelength bands (466.0, 594.5 and 648.0 nm) and the corresponding sRGB projections. The insets zoom into the region marked in red.
+      </figcaption>
+    </figure>
   </div>
 </section>
 

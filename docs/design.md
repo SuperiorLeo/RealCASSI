@@ -253,3 +253,22 @@ Benchmark
   they described the reference images.
 - The reference tiles gained `Scene 1–5` labels so the column mapping to the slider
   labels is explicit.
+## Revision 2026-12-02 (v9): caption style, section names, method framing, NR-IQA figure
+
+- **One caption convention everywhere**: a bold label, a colon, then regular text.
+  Em dashes and trailing periods after the label are gone; body text is no longer bold
+  (the only exception was removed: `narrows` in the TL;DR). Applies to the TL;DR,
+  Reference, Reconstructions, Measurements, all figure captions, Table 1, and the two
+  `Our solution` run-ins in Method.
+- Section names: *Real-world comparisons* → **Real-world Reconstruction Performance
+  Comparisons**; *Measurement comparisons* → **Synthetic Real-world CASSI Pipeline
+  Comparisons** (the tiles show compression-only vs our synthetic pipeline).
+- Method now mirrors the Introduction: a lead sentence, then *Challenge 1: incomplete
+  coverage of real-system degradations* and *Challenge 2: weak priors for real-world
+  scenes*, each followed by a bold `Our solution:` paragraph and its figure. Content is
+  the paper's own argument, condensed for the page.
+- NR-IQA section gained `res_real.png` (paper Fig. `real_aaai.pdf`): sRGB plus the
+  466.0/594.5/648.0 nm bands for all ten methods. Rendered at 300 dpi then capped to
+  2200 px by `slim_assets.py` (3.3 MB → 1.2 MB).
+- Fixed the BibTeX block: Bulma's `.content pre` clipped the long title line, so the
+  page now wraps it (`white-space: pre-wrap; overflow-x: visible`).

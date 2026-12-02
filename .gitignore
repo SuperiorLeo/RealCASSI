@@ -6,3 +6,7 @@ node_modules/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# python cache
+__pycache__/
+*.pyc

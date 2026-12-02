@@ -26,6 +26,7 @@ PDF_FIGURES = [
     "net_full.png",
     "eq_pipelines.png",
     "bench_cmp.png",
+    "res_real.png",
 ]
 BENCH = [f"bench_s{i}_{k}.png" for i in range(10) for k in ("existing", "ours")]
 
