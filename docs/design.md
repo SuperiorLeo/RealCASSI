@@ -302,3 +302,15 @@ Benchmark
   ~55–73 px and the page from 9733 px to 9144 px.
 - The `.hero-body` padding dropped to `2rem 1.5rem 1.4rem` so the title does not float
   below the navigation bar.
+## Revision 2026-12-02 (v12): row captions belong to their grid
+
+- The three row captions (*Reference*, *Reconstructions*, *Measurements*) were living
+  inside the centred `.column` that also holds the heading, so they were 763 px wide
+  above a 960 px grid, and the `.columns` padding/margin pushed the first row 40 px
+  down. They are now bare siblings of the grid with a `.row-caption` class:
+  `max-width: none; margin: 0 0 .55rem`, i.e. exactly the grid width and a 9 px gap.
+- `.slide-block` lost its `margin: .4rem auto 1.2rem`; the grid `gap` alone spaces the
+  cells (saves ~14 px per row and removes the trailing margin under every grid).
+- Navigation gained **Abstract** (`#abstract`), between Comparisons and Method.
+- Page height 9144 → 8949 px; measured with `MEASURE_SELECTOR` in `check_page.mjs`,
+  which prints element boxes and the gaps between them.

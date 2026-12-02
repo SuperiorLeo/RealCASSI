@@ -27,8 +27,9 @@
     figure.fig { margin: 1rem auto; text-align: center; }
     figure.fig img { width: 100%; }
     .figcap { font-size: .9rem; color: #4a4a4a; max-width: 1080px; margin: .5rem auto 0; text-align: left; }
+    .figcap.row-caption { max-width: none; margin: 0 0 .55rem; text-align: center; }
     .eqimg { display: block; margin: 1rem auto; max-width: 1000px; width: 100%; }
-    .slide-block { margin: .4rem auto 1.2rem; }
+    .slide-block { margin: 0; }
     .slide-block .slide-label { text-align: center; font-size: .95rem; color: #363636; font-weight: 600; margin-bottom: .4rem; }
     .twentytwenty-container .video { display: block; }
     .twentytwenty-container .video img { display: block; width: 100%; height: auto; }
@@ -72,6 +73,7 @@
   <div class="sitenav-inner">
     <a class="brand" href="#top">RealCASSI</a>
     <a href="#comparisons">Comparisons</a>
+    <a href="#abstract">Abstract</a>
     <a href="#method">Method</a>
     <a href="#benchmark">Benchmark</a>
     <a href="#nriqa">NR-IQA</a>
@@ -137,9 +139,9 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-4">Real-world Reconstruction Performance Comparisons</h2>
-        <p class="figcap" style="text-align:center; margin-bottom:1rem;"><strong>Reference</strong>: RGB photographs of the same five scenes, not spatially aligned with the reconstructions.</p>
       </div>
     </div>
+    <p class="figcap row-caption"><strong>Reference</strong>: RGB photographs of the same five scenes, not spatially aligned with the reconstructions.</p>
     <div class="five-grid ref-row">
       <div class="slide-block"><div class="slide-label">Scene 1</div><img src="assets/images/ref_s1.webp" width="360" height="360" alt="Reference RGB, scene 1"></div>
       <div class="slide-block"><div class="slide-label">Scene 2</div><img src="assets/images/ref_s2.webp" width="360" height="360" alt="Reference RGB, scene 2"></div>
@@ -148,7 +150,7 @@
       <div class="slide-block"><div class="slide-label">Scene 5</div><img src="assets/images/ref_s5.webp" width="360" height="360" alt="Reference RGB, scene 5"></div>
     </div>
 
-    <p class="figcap" style="text-align:center; margin:1.9rem 0 .7rem;"><strong>Reconstructions</strong>: drag each slider to compare a baseline (left) with RealCASSI (right); each scene is paired with a different baseline. All reconstructed HSIs are reprojected into sRGB using a unified process.</p>
+    <p class="figcap row-caption" style="margin-top:1.5rem;"><strong>Reconstructions</strong>: drag each slider to compare a baseline (left) with RealCASSI (right); each scene is paired with a different baseline. All reconstructed HSIs are reprojected into sRGB using a unified process.</p>
     <div class="five-grid">
       <div class="slide-block">
         <div class="slide-label">TSA-Net &harr; Ours</div>
@@ -175,9 +177,9 @@
     <div class="columns is-centered has-text-centered" style="margin-top:2.2rem;">
       <div class="column is-four-fifths">
         <h2 class="title is-4">Synthetic Real-world CASSI Pipeline Comparisons</h2>
-        <p class="figcap" style="text-align:center; margin-bottom:1rem;"><strong>Measurements</strong>: drag each slider to compare the conventional compression-only measurement (left) with the measurement produced by our synthetic real-world CASSI pipeline (right); each tile is one scene of RealCASSI-Benchmark.</p>
       </div>
     </div>
+    <p class="figcap row-caption"><strong>Measurements</strong>: drag each slider to compare the conventional compression-only measurement (left) with the measurement produced by our synthetic real-world CASSI pipeline (right); each tile is one scene of RealCASSI-Benchmark.</p>
 
     <div class="bench-grid">
       <div class="slide-block"><div class="slide-label">Scene 0</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s0_existing.png" alt="Conventional measurement, scene 0"></div><div class="video"><img src="assets/images/bench_s0_ours.png" alt="RealCASSI-Benchmark measurement, scene 0"></div></div></div>
@@ -205,7 +207,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="abstract">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">

@@ -217,6 +217,29 @@ async function main() {
     }
   }
 
+  // Optional: report the geometry of matching elements (spacing QA).
+  if (process.env.MEASURE_SELECTOR) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 1440, height: 900, deviceScaleFactor: 1, mobile: false,
+    });
+    await sleep(400);
+    const sel = JSON.stringify(process.env.MEASURE_SELECTOR);
+    const boxes = (await send('Runtime.evaluate', {
+      expression: `[...document.querySelectorAll(${sel})].map(el => {
+        const r = el.getBoundingClientRect();
+        return { tag: el.tagName.toLowerCase(), cls: el.className.split(' ').slice(0, 2).join('.'),
+                 top: Math.round(r.top + window.scrollY), height: Math.round(r.height),
+                 bottom: Math.round(r.bottom + window.scrollY), width: Math.round(r.width),
+                 left: Math.round(r.left) };
+      })`,
+      returnByValue: true,
+    })).result.value;
+    boxes.forEach(b => console.log(`  ${b.tag}.${b.cls}  top=${b.top} bottom=${b.bottom} h=${b.height} w=${b.width} left=${b.left}`));
+    for (let i = 1; i < boxes.length; i++) {
+      console.log(`  gap ${boxes[i - 1].tag}.${boxes[i - 1].cls} -> ${boxes[i].tag}.${boxes[i].cls}: ${boxes[i].top - boxes[i - 1].bottom}px`);
+    }
+  }
+
   await cdp.send('Target.closeTarget', { targetId });
   ws.close();
   chrome.kill();
