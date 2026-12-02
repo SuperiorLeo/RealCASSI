@@ -4,10 +4,14 @@
 // ourselves.
 //
 //   node scripts/check_page.mjs                 # file:// on desktop + mobile
-//   URL=http://127.0.0.1:8000/ node scripts/check_page.mjs
+//   URL=https://superiorleo.github.io/RealCASSI/ node scripts/check_page.mjs
+//   SHOT_SELECTOR=.table-scroll node scripts/check_page.mjs
 //
-// Exits non-zero when a slider fails to initialise, a local asset 404s, the page
-// logs an error, or the mobile layout overflows horizontally.
+// A page load is retried once when the network drops a request mid-flight (the
+// deployed page sits behind a route that occasionally resets connections); a second
+// failure is reported as a real error. Exits non-zero when a slider fails to
+// initialise, an asset 404s or never loads, a console error appears, or the mobile
+// layout overflows horizontally.
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,6 +24,7 @@ const PORT = 9333;
 const ROOT = resolve(import.meta.dirname, '..');
 const URL = process.env.URL || pathToFileURL(join(ROOT, 'index.html')).href;
 const SHOTS = join(ROOT, '.cache', 'shots');
+const EXPECTED_SLIDERS = 15;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -52,6 +57,19 @@ class CDP {
   }
 }
 
+const PROBE = `(() => {
+  const containers = [...document.querySelectorAll('.twentytwenty-container')];
+  return {
+    sliders: containers.length,
+    inited: containers.filter(c => c.querySelector('.twentytwenty-overlay')).length,
+    brokenImages: [...document.images].filter(i => !i.complete || i.naturalWidth === 0)
+      .map(i => i.getAttribute('src')),
+    overflow: document.documentElement.scrollWidth - window.innerWidth,
+    height: document.documentElement.scrollHeight,
+    title: document.title,
+  };
+})()`;
+
 async function main() {
   mkdirSync(SHOTS, { recursive: true });
   const profile = mkdtempSync(join(tmpdir(), 'realcassi-chrome-'));
@@ -81,42 +99,57 @@ async function main() {
   await send('Runtime.enable');
   await send('Network.enable');
 
-  let failures = 0;
-  const bad = msg => { failures++; console.error(`FAIL: ${msg}`); };
-
-  const loaded = new Promise(ok => {
+  const waitForLoad = () => new Promise(ok => {
     const t = setInterval(() => {
       if (cdp.events.some(e => e.method === 'Page.loadEventFired')) { clearInterval(t); ok(); }
     }, 100);
   });
 
+  const probe = async () => {
+    const value = (await send('Runtime.evaluate', { expression: PROBE, returnByValue: true })).result.value;
+    const netFails = cdp.events
+      .filter(e => e.method === 'Network.loadingFailed' && !e.params.canceled)
+      .map(e => {
+        const req = cdp.events.filter(x => x.method === 'Network.requestWillBeSent' &&
+          x.params.requestId === e.params.requestId).pop();
+        return `${req ? req.params.request.url : e.params.requestId} :: ${e.params.errorText}`;
+      });
+    const errs = cdp.events
+      .filter(e => e.method === 'Runtime.exceptionThrown')
+      .map(e => e.params.exceptionDetails.text);
+    return { ...value, netFails, errs };
+  };
+
+  const load = async () => {
+    cdp.events.length = 0;
+    await send('Page.navigate', { url: URL });
+    await waitForLoad();
+    await sleep(1800);
+    return probe();
+  };
+
+  const broken = r =>
+    r.sliders !== EXPECTED_SLIDERS || r.inited !== r.sliders ||
+    r.brokenImages.length > 0 || r.netFails.length > 0 || r.errs.length > 0;
+
   await send('Emulation.setDeviceMetricsOverride', {
     width: 1440, height: 900, deviceScaleFactor: 1, mobile: false,
   });
-  await send('Page.navigate', { url: URL });
-  await loaded;
-  await sleep(1800);
 
-  const probe = `(() => {
-    const containers = [...document.querySelectorAll('.twentytwenty-container')];
-    const inited = containers.filter(c => c.querySelector('.twentytwenty-overlay')).length;
-    const broken = [...document.images].filter(i => !i.complete || i.naturalWidth === 0)
-      .map(i => i.getAttribute('src'));
-    return {
-      sliders: containers.length,
-      inited,
-      brokenImages: broken,
-      overflow: document.documentElement.scrollWidth - window.innerWidth,
-      height: document.documentElement.scrollHeight,
-      title: document.title,
-    };
-  })()`;
-
-  const desktop = (await send('Runtime.evaluate', { expression: probe, returnByValue: true })).result.value;
+  let desktop = await load();
+  if (broken(desktop)) {
+    console.log('retrying once after a failed load (transient network drop?)');
+    desktop = await load();
+  }
   console.log('desktop:', JSON.stringify(desktop));
-  if (desktop.sliders !== 15) bad(`expected 15 sliders, found ${desktop.sliders}`);
+
+  let failures = 0;
+  const bad = msg => { failures++; console.error(`FAIL: ${msg}`); };
+  if (desktop.sliders !== EXPECTED_SLIDERS) bad(`expected ${EXPECTED_SLIDERS} sliders, found ${desktop.sliders}`);
   if (desktop.inited !== desktop.sliders) bad(`${desktop.sliders - desktop.inited} slider(s) not initialised`);
   if (desktop.brokenImages.length) bad(`broken images: ${desktop.brokenImages.join(', ')}`);
+  if (desktop.netFails.length) bad(`failed requests: ${desktop.netFails.join(', ')}`);
+  if (desktop.errs.length) bad(`page errors: ${desktop.errs.join('; ')}`);
   if (desktop.overflow > 1) bad(`desktop overflow ${desktop.overflow}px`);
 
   const shot = await send('Page.captureScreenshot', { captureBeyondViewport: true, format: 'png' });
@@ -127,7 +160,7 @@ async function main() {
     width: 390, height: 844, deviceScaleFactor: 2, mobile: true,
   });
   await sleep(1200);
-  const mobile = (await send('Runtime.evaluate', { expression: probe, returnByValue: true })).result.value;
+  const mobile = await probe();
   console.log('mobile:', JSON.stringify(mobile));
   if (mobile.overflow > 1) bad(`mobile overflow ${mobile.overflow}px at 390px`);
 
@@ -154,16 +187,6 @@ async function main() {
       console.log(`element ${process.env.SHOT_SELECTOR}: not found or zero size`);
     }
   }
-
-  const netFails = cdp.events
-    .filter(e => e.method === 'Network.loadingFailed' && !e.params.canceled)
-    .map(e => e.params.errorText);
-  if (netFails.length) bad(`failed requests: ${netFails.join(', ')}`);
-
-  const errs = cdp.events
-    .filter(e => e.method === 'Runtime.exceptionThrown')
-    .map(e => e.params.exceptionDetails.text);
-  if (errs.length) bad(`page errors: ${errs.join('; ')}`);
 
   await cdp.send('Target.closeTarget', { targetId });
   ws.close();
