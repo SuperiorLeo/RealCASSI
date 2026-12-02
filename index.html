@@ -114,10 +114,10 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-4">Real-world comparisons</h2>
-        <p class="figcap" style="text-align:center; margin-bottom:1rem;">Drag each slider: left is a baseline, right is RealCASSI (Ours). Each scene is paired with a different baseline. Tiles are cropped from the native reconstructions, not from the paper PDF.</p>
+        <p class="figcap" style="text-align:center; margin-bottom:1rem;">Drag each slider: left is a baseline, right is RealCASSI (Ours). Each scene is paired with a different baseline. All reconstructed HSIs are reprojected into sRGB using a unified process.</p>
       </div>
     </div>
-    <p class="figcap" style="text-align:center; margin-bottom:.7rem;"><strong>Reference RGB</strong> &mdash; camera sRGB of the same five scenes, in the same order as the sliders below. Full-scene ground-truth HSIs are unavailable, so these frames are the reference for colour and content.</p>
+    <p class="figcap" style="text-align:center; margin-bottom:.7rem;"><strong>Reference RGB</strong> &mdash; RGB photographs of the same five scenes, in the same order as the sliders below. They are not spatially registered to the reconstructions, and full-scene ground-truth HSIs are unavailable, so use them only as a colour and content reference.</p>
     <div class="five-grid ref-row">
       <img src="assets/images/ref_s1.webp" width="360" height="360" alt="Reference RGB, scene 1">
       <img src="assets/images/ref_s2.webp" width="360" height="360" alt="Reference RGB, scene 2">
@@ -321,7 +321,7 @@
     <div class="columns is-centered">
       <div class="column is-8">
         <div class="content has-text-centered">
-          <p>Website template adapted from the ProPainter / Any-to-Bokeh academic project pages.</p>
+          <p>Built with Bulma and the twentytwenty slider. Layout and text by the RealCASSI authors.</p>
         </div>
       </div>
     </div>

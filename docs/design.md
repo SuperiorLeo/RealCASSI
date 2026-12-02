@@ -230,3 +230,16 @@ Benchmark
   full-frame rather than cropped like the reconstructions: the camera sees a slightly
   wider field, and cropping to 600/660 would zoom it past the reconstruction.
 - `build_real_assets.py` emits `ref_s{K}.webp` (360 px, ~10–30 KB) next to the tiles.
+## Revision 2026-12-02 (v7): captions and footer wording
+
+- The real-world intro now states the shared rendering protocol: *"All reconstructed
+  HSIs are reprojected into sRGB using a unified process."* The build detail ("tiles are
+  cropped from the native reconstructions, not from the paper PDF") was internal
+  bookkeeping and is gone from the page.
+- The Reference RGB note no longer implies registration: it says these are RGB
+  photographs of the same scenes, **not spatially aligned** with the reconstructions,
+  usable only as a colour/content reference.
+- Footer replaces the template credit with our own line ("Built with Bulma and the
+  twentytwenty slider. Layout and text by the RealCASSI authors."), matching what the
+  page actually uses. Earlier notes in this document still describe the original
+  any2bokeh-derived plan; they are kept as history.
