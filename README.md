@@ -3,6 +3,8 @@
 Static project page for **RealCASSI: Towards Real-world Spectral Snapshot Compressive
 Imaging with One-Step Diffusion Model** (AAAI 2027).
 
+**Live page: <https://superiorleo.github.io/RealCASSI/>**
+
 Plain HTML/CSS/JS — no build step, no server, no external requests. Every asset is
 local, so the page also opens correctly by double-clicking `index.html`.
 
