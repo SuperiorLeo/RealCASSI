@@ -1,0 +1,8 @@
+# build cache and local screenshots
+.cache/
+node_modules/
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db

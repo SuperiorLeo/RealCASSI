@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="RealCASSI: a physics-guided generative unfolding framework that narrows the simulation-to-real gap for real-world CASSI hyperspectral imaging.">
+  <meta name="keywords" content="CASSI, snapshot compressive imaging, hyperspectral, diffusion model, deep unfolding, sim-to-real">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RealCASSI: Towards Real-world Spectral Snapshot Compressive Imaging with One-Step Diffusion Model</title>
+
+  <link rel="stylesheet" href="assets/css/bulma.min.css">
+  <link rel="stylesheet" href="assets/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="assets/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="assets/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="assets/css/index.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/twentytwenty.css">
+  <style>
+    body { font-family: "Google Sans", "Noto Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .hr { width: 100%; height: 1px; margin: 48px 0; background-color: #d6dbdf; }
+    img { max-width: 100%; height: auto; }
+    figure.fig { margin: 1.2rem auto; text-align: center; }
+    figure.fig img { width: 100%; }
+    .figcap { font-size: .9rem; color: #4a4a4a; max-width: 1080px; margin: .5rem auto 0; text-align: left; }
+    .eqimg { display: block; margin: 1rem auto; max-width: 1000px; width: 100%; }
+    .slide-block { margin: .4rem auto 1.2rem; }
+    .slide-block .slide-label { text-align: center; font-size: .95rem; color: #363636; font-weight: 600; margin-bottom: .4rem; }
+    .twentytwenty-container .video { display: block; }
+    .twentytwenty-container .video img { display: block; width: 100%; height: auto; }
+    .five-grid, .bench-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
+    .five-grid .slide-label, .bench-grid .slide-label { font-size: .8rem; }
+    @media (max-width: 1100px) { .five-grid, .bench-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .five-grid, .bench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .five-grid, .bench-grid { grid-template-columns: 1fr; } }
+    pre { white-space: pre-wrap; word-break: break-word; }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap img, .table-scroll img { min-width: 720px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.results { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .6rem 0; }
+    table.results th, table.results td { padding: 6px 8px; border-bottom: 1px solid #e8e8e8; text-align: center; white-space: nowrap; }
+    table.results th:first-child, table.results td:first-child { text-align: left; }
+    table.results tr.ours td { font-weight: 700; background: #fce4ec; }
+    .best { background: #fce4ec; color: #c62828; font-weight: 700; }
+    @media (max-width: 768px) { .figcap { font-size: .82rem; } }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop head">
+      <div class="columns is-centered">
+        <div class="column has-text-centered head">
+          <h1 class="title is-2 publication-title">RealCASSI: Towards Real-world Spectral Snapshot Compressive Imaging with One-Step Diffusion Model</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Yihong Leng<sup>1,2,*</sup>,</span>
+            <span class="author-block">Siming Zheng<sup>2,*</sup>,</span>
+            <span class="author-block">Jinwei Chen<sup>2</sup>,</span>
+            <span class="author-block">Bo Li<sup>2</sup>,</span>
+            <span class="author-block">Jiaojiao Li<sup>1,&dagger;</sup>,</span>
+            <span class="author-block">Peng-Tao Jiang<sup>2,&dagger;</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Xidian University,</span>
+            <span class="author-block"><sup>2</sup>vivo Mobile Communication Co., Ltd.</span>
+          </div>
+
+          <p class="is-size-6" style="margin-top:.4rem;"><sup>*</sup>Equal contribution. &nbsp; <sup>&dagger;</sup>Corresponding author.</p>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="assets/pdf/AAAI2027_RealCASSI_arxiv.pdf" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <span class="button is-normal is-rounded is-light" aria-disabled="true" title="Coming soon">
+                  <span class="icon"><i class="fas fa-file-lines"></i></span>
+                  <span>arXiv (soon)</span>
+                </span>
+              </span>
+              <span class="link-block">
+                <span class="button is-normal is-rounded is-light" aria-disabled="true" title="Coming soon">
+                  <span class="icon"><i class="fas fa-code"></i></span>
+                  <span>Code (soon)</span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body is-centered has-text-centered">
+      <p style="background-color:lightgoldenrodyellow; padding:.6rem 1rem;">
+        &#128214; <strong>TL;DR</strong>: RealCASSI <strong>narrows</strong> the simulation-to-real gap in CASSI with a physically consistent degradation pipeline and a one-step diffusion-based unfolding framework.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4">Real-world comparisons</h2>
+        <p class="figcap" style="text-align:center; margin-bottom:1rem;">Drag each slider: left is a baseline, right is RealCASSI (Ours). Each scene is paired with a different baseline. Tiles are cropped from the native reconstructions, not from the paper PDF.</p>
+      </div>
+    </div>
+    <div class="five-grid">
+      <div class="slide-block">
+        <div class="slide-label">TSA-Net &harr; Ours</div>
+        <div class="twentytwenty-container"><div class="video"><img src="assets/images/real_s1_tsanet.webp" width="560" height="560" alt="TSA-Net reconstruction, scene 1"></div><div class="video"><img src="assets/images/real_s1_ours.webp" width="560" height="560" alt="Ours reconstruction, scene 1"></div></div>
+      </div>
+      <div class="slide-block">
+        <div class="slide-label">SSR &harr; Ours</div>
+        <div class="twentytwenty-container"><div class="video"><img src="assets/images/real_s2_ssr.webp" width="560" height="560" alt="SSR reconstruction, scene 2"></div><div class="video"><img src="assets/images/real_s2_ours.webp" width="560" height="560" alt="Ours reconstruction, scene 2"></div></div>
+      </div>
+      <div class="slide-block">
+        <div class="slide-label">DAUHST &harr; Ours</div>
+        <div class="twentytwenty-container"><div class="video"><img src="assets/images/real_s3_dauhst.webp" width="560" height="560" alt="DAUHST reconstruction, scene 3"></div><div class="video"><img src="assets/images/real_s3_ours.webp" width="560" height="560" alt="Ours reconstruction, scene 3"></div></div>
+      </div>
+      <div class="slide-block">
+        <div class="slide-label">PADUT &harr; Ours</div>
+        <div class="twentytwenty-container"><div class="video"><img src="assets/images/real_s4_padut.webp" width="560" height="560" alt="PADUT reconstruction, scene 4"></div><div class="video"><img src="assets/images/real_s4_ours.webp" width="560" height="560" alt="Ours reconstruction, scene 4"></div></div>
+      </div>
+      <div class="slide-block">
+        <div class="slide-label">PSRSCI &harr; Ours</div>
+        <div class="twentytwenty-container"><div class="video"><img src="assets/images/real_s5_psrsci.webp" width="560" height="560" alt="PSRSCI reconstruction, scene 5"></div><div class="video"><img src="assets/images/real_s5_ours.webp" width="560" height="560" alt="Ours reconstruction, scene 5"></div></div>
+      </div>
+    </div>
+
+    <div class="columns is-centered has-text-centered" style="margin-top:2.8rem;">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4">Measurement comparisons</h2>
+        <p class="figcap" style="text-align:center; margin-bottom:1rem;">Drag each slider to compare the conventional compression-only measurement (left) with the RealCASSI-Benchmark measurement (right) for each scene.</p>
+      </div>
+    </div>
+
+    <div class="bench-grid">
+      <div class="slide-block"><div class="slide-label">Scene 0</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s0_existing.png" alt="Conventional measurement, scene 0"></div><div class="video"><img src="assets/images/bench_s0_ours.png" alt="RealCASSI-Benchmark measurement, scene 0"></div></div></div>
+      <div class="slide-block"><div class="slide-label">Scene 1</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s1_existing.png" alt="Conventional measurement, scene 1"></div><div class="video"><img src="assets/images/bench_s1_ours.png" alt="RealCASSI-Benchmark measurement, scene 1"></div></div></div>
+      <div class="slide-block"><div class="slide-label">Scene 2</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s2_existing.png" alt="Conventional measurement, scene 2"></div><div class="video"><img src="assets/images/bench_s2_ours.png" alt="RealCASSI-Benchmark measurement, scene 2"></div></div></div>
+      <div class="slide-block"><div class="slide-label">Scene 3</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s3_existing.png" alt="Conventional measurement, scene 3"></div><div class="video"><img src="assets/images/bench_s3_ours.png" alt="RealCASSI-Benchmark measurement, scene 3"></div></div></div>
+      <div class="slide-block"><div class="slide-label">Scene 4</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s4_existing.png" alt="Conventional measurement, scene 4"></div><div class="video"><img src="assets/images/bench_s4_ours.png" alt="RealCASSI-Benchmark measurement, scene 4"></div></div></div>
+      <div class="slide-block"><div class="slide-label">Scene 5</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s5_existing.png" alt="Conventional measurement, scene 5"></div><div class="video"><img src="assets/images/bench_s5_ours.png" alt="RealCASSI-Benchmark measurement, scene 5"></div></div></div>
+      <div class="slide-block"><div class="slide-label">Scene 6</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s6_existing.png" alt="Conventional measurement, scene 6"></div><div class="video"><img src="assets/images/bench_s6_ours.png" alt="RealCASSI-Benchmark measurement, scene 6"></div></div></div>
+      <div class="slide-block"><div class="slide-label">Scene 7</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s7_existing.png" alt="Conventional measurement, scene 7"></div><div class="video"><img src="assets/images/bench_s7_ours.png" alt="RealCASSI-Benchmark measurement, scene 7"></div></div></div>
+      <div class="slide-block"><div class="slide-label">Scene 8</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s8_existing.png" alt="Conventional measurement, scene 8"></div><div class="video"><img src="assets/images/bench_s8_ours.png" alt="RealCASSI-Benchmark measurement, scene 8"></div></div></div>
+      <div class="slide-block"><div class="slide-label">Scene 9</div><div class="twentytwenty-container"><div class="video"><img src="assets/images/bench_s9_existing.png" alt="Conventional measurement, scene 9"></div><div class="video"><img src="assets/images/bench_s9_ours.png" alt="RealCASSI-Benchmark measurement, scene 9"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container is-max-desktop">
+    <figure class="fig">
+      <img src="assets/images/teaser.png" alt="Real-world reconstruction comparisons across methods">
+      <figcaption class="figcap">
+        <strong>Real-world comparisons.</strong> All reconstructed HSIs are reprojected into sRGB using a unified process, where Ours produces markedly cleaner and more perceptually faithful results. In the absence of full-scene ground-truth HSIs, spectrometer measurements collected at selected spatial regions are used as reference spectra to evaluate spectral fidelity.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Enhancing reconstruction performance on real data is essential for driving the practical deployment of CASSI in real-world scenes. Existing methods are mainly developed and evaluated under compression-only simulation protocols with limited noise modeling, leaving key imaging-induced degradations in real systems insufficiently considered, which results in a substantial simulation-to-real performance gap. To narrow this gap, we first develop a real-world degradation pipeline that jointly models both compression- and imaging-induced degradations. Building upon this, we introduce RealCASSI, a physics-guided generative unfolding framework that formulates measurement prior and physics structural prior within a learnable optimization. In detail, physics structural prior is derived from a one-step Stable Diffusion model to embody RealCASSI with delicate and realistic structures. Furthermore, we design a Physics-Guided Structural Fusion module that leverages the physical coded mask to adaptively fuse diffusion-based structural details and spectral correlations. In addition, an Unfolding-aware Perceptual Optimization strategy is introduced to progressively enhance each unfolding stage. Finally, we construct RealCASSI-Benchmark based on this pipeline to enable controlled evaluation under realistic CASSI degradations. Extensive indoor and outdoor experiments in both the spatial and spectral domains demonstrate that RealCASSI achieves high-fidelity reconstruction on real measurements, while RealCASSI-Benchmark provides a reliable evaluation protocol and reproducible baselines for future real-world CASSI research.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method</h2>
+      </div>
+    </div>
+
+    <div class="content has-text-justified">
+      <h3 class="title is-5">&#9312; A physically consistent real-world degradation pipeline</h3>
+      <p>
+        Conventional CASSI simulators model only the compression process under near-ideal optics and, when transferring to real systems, simply add shot noise before retraining the network. Optical blur, mask imperfections, spectral shear misalignment, and system noise are left unmodeled, which produces a clear simulation-to-real gap. Our pipeline instead chains these imaging-induced degradations into one physically grounded operator, shown in blue below.
+      </p>
+      <figure class="fig">
+        <img src="assets/images/pipeline.png" alt="Pipeline comparison: conventional vs RealCASSI degradation">
+        <figcaption class="figcap">
+          <strong>Pipeline comparison.</strong> (a) Conventional compression-only pipeline with shot-noise retraining. (b) Our synthetic real-world degradation pipeline. (c) Our pipeline simulates measurements that more closely match real CASSI systems.
+        </figcaption>
+      </figure>
+      <img class="eqimg" src="assets/images/eq_pipelines.png" alt="Conventional ideal CASSI model (left) and our real-world degradation pipeline (right)">
+      <p class="figcap" style="text-align:center;">Left: conventional ideal model. Right: our real-world degradation pipeline; new imaging-induced degradation terms are in blue.</p>
+
+      <div class="hr"></div>
+
+      <h3 class="title is-5">&#9313; Physics-guided generative unfolding and network</h3>
+      <p>
+        RealCASSI unfolds the reconstruction into multiple stages that alternate a learnable projection with a mixed-prior proximal update. Early stages rely mainly on the measurement prior for coarse structure; the diffusion-based physics structural prior is gradually introduced in the mid stages; the final stages adaptively fuse both priors. The Physics-Guided Structural Fusion (PGSF) module uses the physical coded mask as an encoding-strength map to calibrate spatial and spectral responses and fuse the two priors, while the physics structural prior maps the HSI to sRGB, applies a one-step Stable Diffusion model, and maps back, providing rich structure without multi-step sampling. Unfolding-aware Perceptual Optimization (UPO) further imposes DPO-style preference constraints along the trajectory to enforce progressive refinement.
+      </p>
+      <figure class="fig">
+        <img src="assets/images/net_full.png" alt="Overview of the RealCASSI network">
+        <figcaption class="figcap">
+          <strong>Overview of RealCASSI.</strong> A physics-guided generative unfolding framework that jointly models a measurement prior and a physics structural prior with a learnable projection. (a) The network alternates learnable projection and prior steps; (b) the learnable projection block; (c) the PGSF module; and the physics structural prior built on a one-step Stable Diffusion model.
+        </figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">RealCASSI-Benchmark</h2>
+      </div>
+    </div>
+
+    <div class="content has-text-justified">
+      <p>
+        Built on the same ten scenes as the conventional benchmark (larger 512&times;512 crops), RealCASSI-Benchmark applies our full degradation pipeline instead of compression-only simulation.
+      </p>
+    </div>
+
+    <figure class="fig">
+      <img src="assets/images/bench_cmp.png" alt="Ground truth, conventional measurements, and RealCASSI-Benchmark measurements">
+      <figcaption class="figcap">
+        <strong>Measurement comparison.</strong> Ground truth, measurements under the existing compression-only and real-world-degradation simulators, and measurements under our RealCASSI-Benchmark pipeline.
+      </figcaption>
+    </figure>
+
+    <h3 class="title is-5" style="margin-top:1.5rem;">Quantitative results (10 scenes and average)</h3>
+    <figure class="fig">
+      <div class="table-scroll">
+        <a href="assets/images/table1.png" target="_blank" rel="noopener noreferrer">
+          <img src="assets/images/table1.png" width="3167" height="1595" alt="Table 1: PSNR, SSIM and SAM of all methods on the 10 testing scenes of RealCASSI-Benchmark, including the average column">
+        </a>
+      </div>
+      <figcaption class="figcap">
+        <strong>Table 1 (from the paper).</strong> Reconstruction results of PSNR in dB (top, &uarr;), SSIM (middle, &uarr;) and SAM in &deg; (bottom, &darr;) on the 10 testing scenes of RealCASSI-Benchmark. The best and second-best results are highlighted in red/pink and blue/cyan, respectively. Click the table to open it full size; on a narrow screen, swipe sideways to pan.
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Real-world perceptual quality (NR-IQA)</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="results" style="font-size:.85rem;">
+        <thead>
+          <tr>
+            <th>Metric</th><th>TSANet</th><th>CST</th><th>DAUHST</th><th>PADUT</th><th>RDLUF</th>
+            <th>DPU</th><th>SSR</th><th>LADE-DUN</th><th>PSRSCI</th><th>Ours</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>LIQE &uarr;</td><td>1.014</td><td>1.056</td><td>1.025</td><td>1.027</td><td>1.007</td><td>1.011</td><td>1.019</td><td>1.029</td><td>1.017</td><td class="best">1.180</td></tr>
+          <tr><td>MUSIQ &uarr;</td><td>22.921</td><td>31.381</td><td>29.038</td><td class="best">31.479</td><td>30.538</td><td>26.768</td><td>27.272</td><td>29.721</td><td>21.551</td><td>31.159</td></tr>
+          <tr><td>MANIQA &uarr;</td><td>0.212</td><td>0.266</td><td>0.269</td><td>0.274</td><td>0.236</td><td>0.240</td><td>0.273</td><td>0.262</td><td class="best">0.282</td><td class="best">0.282</td></tr>
+          <tr><td>CLIPIQA &uarr;</td><td>0.163</td><td>0.165</td><td>0.194</td><td>0.123</td><td>0.154</td><td>0.188</td><td>0.164</td><td>0.174</td><td class="best">0.205</td><td>0.176</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figcap" style="text-align:left;">Best per metric highlighted in red; values copied from the paper.</p>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre><code>@inproceedings{realcassi2027,
+  title     = {RealCASSI: Towards Real-world Spectral Snapshot Compressive Imaging with One-Step Diffusion Model},
+  author    = {Yihong Leng and Siming Zheng and Jinwei Chen and Bo Li and Jiaojiao Li and Peng-Tao Jiang},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="assets/pdf/AAAI2027_RealCASSI_arxiv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper PDF">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>Website template adapted from the ProPainter / Any-to-Bokeh academic project pages.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bulma-carousel.min.js"></script>
+  <script src="assets/js/bulma-slider.min.js"></script>
+  <script src="assets/js/index.js"></script>
+  <script src="assets/js/jquery.event.move.js"></script>
+  <script src="assets/js/jquery.twentytwenty.js"></script>
+  <script>
+    // Wait for images so each container can derive its exact aspect ratio, then init sliders.
+    window.addEventListener('load', function () {
+      if (!window.jQuery) { return; }
+      $('.twentytwenty-container').each(function () {
+        var imgs = this.querySelectorAll('.video img');
+        var last = imgs[imgs.length - 1];
+        if (last && last.naturalWidth) {
+          this.setAttribute('ratio', (last.naturalHeight / last.naturalWidth).toFixed(4));
+        }
+      });
+      $('.twentytwenty-container').twentytwenty();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+[
+  {
+    "file": "real_s1_tsanet.webp",
+    "scene": 1,
+    "method": "TSA-Net",
+    "source": "Final/CVPR_Results/Real_World_RGB/TSANet/1.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 16642
+  },
+  {
+    "file": "real_s1_dauhst.webp",
+    "scene": 1,
+    "method": "DAUHST",
+    "source": "Final/CVPR_Results/Real_World_RGB/DAUHST/1.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 16538
+  },
+  {
+    "file": "real_s1_padut.webp",
+    "scene": 1,
+    "method": "PADUT",
+    "source": "Final/CVPR_Results/Real_World_RGB/PADUT/1.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 12956
+  },
+  {
+    "file": "real_s1_rdluf.webp",
+    "scene": 1,
+    "method": "RDLUF",
+    "source": "Final/CVPR_Results/Real_World_RGB/RDLUF/1.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 21138
+  },
+  {
+    "file": "real_s1_dpu.webp",
+    "scene": 1,
+    "method": "DPU",
+    "source": "Final/CVPR_Results/Real_World_RGB/DPU/1.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 22976
+  },
+  {
+    "file": "real_s1_ssr.webp",
+    "scene": 1,
+    "method": "SSR",
+    "source": "Final/CVPR_Results/Real_World_RGB/SSR/1.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 18984
+  },
+  {
+    "file": "real_s1_lade.webp",
+    "scene": 1,
+    "method": "LADE-DUN",
+    "source": "Final/CVPR_Results/Real_World_RGB/LADE-DUN/1.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 16850
+  },
+  {
+    "file": "real_s1_psrsci.webp",
+    "scene": 1,
+    "method": "PSRSCI",
+    "source": "Final/Real/PSRSCI/scene1.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 28222
+  },
+  {
+    "file": "real_s1_ours.webp",
+    "scene": 1,
+    "method": "Ours",
+    "source": "Final/CVPR_Results/Real_World_RGB/Ours/1.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 10392
+  },
+  {
+    "file": "real_s2_tsanet.webp",
+    "scene": 2,
+    "method": "TSA-Net",
+    "source": "Final/CVPR_Results/Real_World_RGB/TSANet/2.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 32088
+  },
+  {
+    "file": "real_s2_dauhst.webp",
+    "scene": 2,
+    "method": "DAUHST",
+    "source": "Final/CVPR_Results/Real_World_RGB/DAUHST/2.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 42120
+  },
+  {
+    "file": "real_s2_padut.webp",
+    "scene": 2,
+    "method": "PADUT",
+    "source": "Final/CVPR_Results/Real_World_RGB/PADUT/2.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 29778
+  },
+  {
+    "file": "real_s2_rdluf.webp",
+    "scene": 2,
+    "method": "RDLUF",
+    "source": "Final/CVPR_Results/Real_World_RGB/RDLUF/2.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 40110
+  },
+  {
+    "file": "real_s2_dpu.webp",
+    "scene": 2,
+    "method": "DPU",
+    "source": "Final/CVPR_Results/Real_World_RGB/DPU/2.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 45436
+  },
+  {
+    "file": "real_s2_ssr.webp",
+    "scene": 2,
+    "method": "SSR",
+    "source": "Final/CVPR_Results/Real_World_RGB/SSR/2.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 41540
+  },
+  {
+    "file": "real_s2_lade.webp",
+    "scene": 2,
+    "method": "LADE-DUN",
+    "source": "Final/CVPR_Results/Real_World_RGB/LADE-DUN/2.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 37994
+  },
+  {
+    "file": "real_s2_psrsci.webp",
+    "scene": 2,
+    "method": "PSRSCI",
+    "source": "Final/Real/PSRSCI/scene2.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 36346
+  },
+  {
+    "file": "real_s2_ours.webp",
+    "scene": 2,
+    "method": "Ours",
+    "source": "Final/CVPR_Results/Real_World_RGB/Ours/2.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 29598
+  },
+  {
+    "file": "real_s3_tsanet.webp",
+    "scene": 3,
+    "method": "TSA-Net",
+    "source": "Final/CVPR_Results/Real_World_RGB/TSANet/3.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 22718
+  },
+  {
+    "file": "real_s3_dauhst.webp",
+    "scene": 3,
+    "method": "DAUHST",
+    "source": "Final/CVPR_Results/Real_World_RGB/DAUHST/3.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 21190
+  },
+  {
+    "file": "real_s3_padut.webp",
+    "scene": 3,
+    "method": "PADUT",
+    "source": "Final/CVPR_Results/Real_World_RGB/PADUT/3.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 15984
+  },
+  {
+    "file": "real_s3_rdluf.webp",
+    "scene": 3,
+    "method": "RDLUF",
+    "source": "Final/CVPR_Results/Real_World_RGB/RDLUF/3.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 24602
+  },
+  {
+    "file": "real_s3_dpu.webp",
+    "scene": 3,
+    "method": "DPU",
+    "source": "Final/CVPR_Results/Real_World_RGB/DPU/3.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 25798
+  },
+  {
+    "file": "real_s3_ssr.webp",
+    "scene": 3,
+    "method": "SSR",
+    "source": "Final/CVPR_Results/Real_World_RGB/SSR/3.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 22780
+  },
+  {
+    "file": "real_s3_lade.webp",
+    "scene": 3,
+    "method": "LADE-DUN",
+    "source": "Final/CVPR_Results/Real_World_RGB/LADE-DUN/3.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 20468
+  },
+  {
+    "file": "real_s3_psrsci.webp",
+    "scene": 3,
+    "method": "PSRSCI",
+    "source": "Final/Real/PSRSCI/scene3.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 34256
+  },
+  {
+    "file": "real_s3_ours.webp",
+    "scene": 3,
+    "method": "Ours",
+    "source": "Final/CVPR_Results/Real_World_RGB/Ours/3.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 12112
+  },
+  {
+    "file": "real_s4_tsanet.webp",
+    "scene": 4,
+    "method": "TSA-Net",
+    "source": "Final/CVPR_Results/Real_World_RGB/TSANet/4.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 21560
+  },
+  {
+    "file": "real_s4_dauhst.webp",
+    "scene": 4,
+    "method": "DAUHST",
+    "source": "Final/CVPR_Results/Real_World_RGB/DAUHST/4.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 22258
+  },
+  {
+    "file": "real_s4_padut.webp",
+    "scene": 4,
+    "method": "PADUT",
+    "source": "Final/CVPR_Results/Real_World_RGB/PADUT/4.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 16742
+  },
+  {
+    "file": "real_s4_rdluf.webp",
+    "scene": 4,
+    "method": "RDLUF",
+    "source": "Final/CVPR_Results/Real_World_RGB/RDLUF/4.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 26142
+  },
+  {
+    "file": "real_s4_dpu.webp",
+    "scene": 4,
+    "method": "DPU",
+    "source": "Final/CVPR_Results/Real_World_RGB/DPU/4.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 27674
+  },
+  {
+    "file": "real_s4_ssr.webp",
+    "scene": 4,
+    "method": "SSR",
+    "source": "Final/CVPR_Results/Real_World_RGB/SSR/4.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 22816
+  },
+  {
+    "file": "real_s4_lade.webp",
+    "scene": 4,
+    "method": "LADE-DUN",
+    "source": "Final/CVPR_Results/Real_World_RGB/LADE-DUN/4.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 19572
+  },
+  {
+    "file": "real_s4_psrsci.webp",
+    "scene": 4,
+    "method": "PSRSCI",
+    "source": "Final/Real/PSRSCI/scene4.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 26342
+  },
+  {
+    "file": "real_s4_ours.webp",
+    "scene": 4,
+    "method": "Ours",
+    "source": "Final/CVPR_Results/Real_World_RGB/Ours/4.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 12700
+  },
+  {
+    "file": "real_s5_tsanet.webp",
+    "scene": 5,
+    "method": "TSA-Net",
+    "source": "Final/CVPR_Results/Real_World_RGB/TSANet/5.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 25486
+  },
+  {
+    "file": "real_s5_dauhst.webp",
+    "scene": 5,
+    "method": "DAUHST",
+    "source": "Final/CVPR_Results/Real_World_RGB/DAUHST/5.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 30952
+  },
+  {
+    "file": "real_s5_padut.webp",
+    "scene": 5,
+    "method": "PADUT",
+    "source": "Final/CVPR_Results/Real_World_RGB/PADUT/5.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 20824
+  },
+  {
+    "file": "real_s5_rdluf.webp",
+    "scene": 5,
+    "method": "RDLUF",
+    "source": "Final/CVPR_Results/Real_World_RGB/RDLUF/5.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 32910
+  },
+  {
+    "file": "real_s5_dpu.webp",
+    "scene": 5,
+    "method": "DPU",
+    "source": "Final/CVPR_Results/Real_World_RGB/DPU/5.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 37164
+  },
+  {
+    "file": "real_s5_ssr.webp",
+    "scene": 5,
+    "method": "SSR",
+    "source": "Final/CVPR_Results/Real_World_RGB/SSR/5.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 30752
+  },
+  {
+    "file": "real_s5_lade.webp",
+    "scene": 5,
+    "method": "LADE-DUN",
+    "source": "Final/CVPR_Results/Real_World_RGB/LADE-DUN/5.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 25760
+  },
+  {
+    "file": "real_s5_psrsci.webp",
+    "scene": 5,
+    "method": "PSRSCI",
+    "source": "Final/Real/PSRSCI/scene5.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 35016
+  },
+  {
+    "file": "real_s5_ours.webp",
+    "scene": 5,
+    "method": "Ours",
+    "source": "Final/CVPR_Results/Real_World_RGB/Ours/5.png",
+    "crop": [
+      30,
+      30,
+      630,
+      630
+    ],
+    "w": 560,
+    "h": 560,
+    "bytes": 19740
+  }
+]

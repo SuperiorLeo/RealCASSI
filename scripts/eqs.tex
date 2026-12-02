@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\pagestyle{empty}
+\begin{document}
+\noindent
+\begin{minipage}[t]{0.40\linewidth}
+\small\textbf{Conventional (ideal) CASSI:}\par\vspace{0.5em}
+$\displaystyle
+\mathbf{Y} \;=\; \sum_{\ell=1}^{L}\big(\mathbf{X}_{\ell} \odot \mathbf{M}_{\ell}\big) \;+\; \mathbf{N}.
+$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\linewidth}
+\footnotesize\textbf{Ours (new terms in blue):}\par\vspace{0.5em}
+$\displaystyle
+\begin{aligned}
+\mathbf{Y}
+&= \mathcal{Q}\!\left(
+\sum_{\ell=1}^{L}
+\big(\textcolor{blue}{\mathbf{X}^{d}_\ell} \odot \textcolor{blue}{\mathbf{M}^{d}_\ell}\big)
++ \mathbf{N}_{\mathrm{shot}} + \textcolor{blue}{\mathbf{N}_{\mathrm{sys}}}
+\right), \\
+\textcolor{blue}{\mathbf{X}^{d}_\ell}
+&= \textcolor{blue}{\mathsf{T}_{\Delta_\ell+\varepsilon_\ell}}\!\left(\textcolor{blue}{\mathcal{G}_{\mathbf{h}}}\big(\mathcal{X}(\cdot,\cdot,\ell)\big)\right),
+\quad
+\textcolor{blue}{\mathbf{M}^{d}_\ell} = \textcolor{blue}{\mathsf{T}_{\Delta_\ell+\varepsilon_\ell}}\!\left(\textcolor{blue}{\mathbf{M}^{d}}\right).
+\end{aligned}
+$
+\end{minipage}
+\end{document}

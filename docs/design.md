@@ -1,0 +1,213 @@
+# RealCASSI 项目主页 — 设计文档
+
+- 日期：2026-12-01
+- 站点根目录：`.../aaai2027/Final/realcassi-web/`（与参考站 `any2bokeh/` 同级）
+- 论文源：`.../Final/arxiv/AAAI2027_RealCASSI_arxiv/{main.tex, Fig/*.pdf}`
+
+## 1. 意图与为什么
+
+为刚中稿的 AAAI 2027 论文 **RealCASSI** 做一篇学术项目主页。形态**沿用参考站 `any2bokeh/`（ProPainter/Bulma 模板）的版式与视觉语言**：hero 标题区 → 主图 → TL;DR → 大图/对比 → Abstract → Method → 结果 → BibTeX → Footer。
+
+差别：参考站是视频论文、以 "twentytwenty 前后拖动滑块" 当主角；我们是图像论文、无视频，且对比图是 "Ours + 8 个 baseline" 的多栏拼图。因此**结果区以完整大图为主，只在能干净对齐的两张图之间加滑块**（用户已选方案 C）。
+
+目标受众：审稿人 / 同行研究者。目标是让人 30 秒内看懂"我们解决了 Simu-to-Real gap，且实测最好"，并能顺手读三项创新。
+
+## 2. 目标 / 非目标 / 反目标
+
+**目标**
+- 一屏内传达论文卖点；三项创新各有清晰配图与短文案。
+- 真实场景波长对比、benchmark 结果、附录亮点图都能在页面内被"适当引用"到，而不是只看主图。
+- 断网双击 `index.html` 即可完整预览（字体/JS/公式全部本地化，无外链依赖）。
+
+**非目标（本轮不做）**
+- 不上线部署、不加统计/埋点、不做暗色模式、不做中英切换。
+- 不做视频（论文无视频素材）。
+- 不自建后端 / 不接 HuggingFace Demo。
+
+**反目标（做了就算失败）**
+- 数字/结论与论文不一致（必须逐字对齐 Table 1、NR-IQA 表）。
+- 为了做滑块而把拼图裁歪、裁丢信息，或把 baseline 截断造成误导。
+- 需要联网才能看，或 MathJax/字体在 `file://` 下失效导致排版崩。
+
+## 3. 约束
+
+- **离线本地预览优先**：所有 CSS/JS/字体/公式本地化；`file://` 双击可用。
+- **内容全部来自论文**（tex / Fig），英文正文（与论文、学术项目页一致）。
+- 图片源均为 PDF，需转高分辨率 PNG；结果类 PDF 页面留白很大，**必须按内容 bbox 紧裁**再栅格化。
+- 站点根目录新建，**不改动** `arxiv/` 与 `any2bokeh/`。
+
+## 4. 方案取舍（已定）
+
+| 方案 | 结果区做法 | 取舍 | 结论 |
+|---|---|---|---|
+| A | 照搬 twentytwenty 滑块，只放图 | 需手工裁单栏并对齐，易裁歪，丢失"多 baseline 同框"说服力 | 否 |
+| B | 纯图集/轮播，无交互 | 信息最全最稳，但少了参考页的交互感 | 否 |
+| C | **完整大图为主 + 关键处加滑块** | 保留交互爽点，又不硬裁拼图 | **采用** |
+
+## 5. 页面结构（自上而下）
+
+1. **Hero**：标题、作者、单位、链接按钮（arXiv / Code / Paper-PDF）。
+   - 标题：*RealCASSI: Towards Real-world Spectral Snapshot Compressive Imaging with One-Step Diffusion Model*
+   - 作者：Yihong Leng¹²*, Siming Zheng²*, Jinwei Chen², Bo Li², Jiaojiao Li¹†, Peng-Tao Jiang²†（* 共一，† 通讯）
+   - 单位：¹ Xidian University，² vivo Mobile Communication Co., Ltd.
+   - 链接：arXiv（待填 URL）、Code（待填 URL；无则置灰/隐藏）、Paper（本地 `AAAI2027_RealCASSI_arxiv.pdf` 复制到站内 `assets/pdf/`）
+2. **TL;DR** 高亮条：一句话概括（"We **narrow** the Simu-to-Real gap in CASSI with a physics-consistent degradation pipeline + one-step diffusion unfolding"）。
+   - 措辞口径：与论文摘要一致用 **narrow**（不写 close）；"best on real data" 仅用于视觉质量与 RealCASSI-Benchmark 的结论，**不声称 NR-IQA 每项都最好**（MUSIQ/CLIPIQA 并非第一），并在页面完整展示 NR-IQA 表让数据自证。
+3. **主图（首图）**：`Teaser3`（全宽）。图注：真实场景各方法 sRGB 对比 + 光谱仪参考曲线，Ours 最接近参考光谱。
+4. **Abstract**：论文摘要原文。
+5. **Method / Three Key Ideas**（三段式，每段图标编号 + 大图 + 2–4 句）：
+   - **① Real-world degradation pipeline（新 vs 旧建模）** — 图 `pipeline3`。
+     讲清：旧 = 只在理想压缩上叠 shot noise 再 fine-tune；新 = PSF 模糊 + mask 缺陷（边缘软化/非均匀透过率）+ 色散几何错位 ε + shot/system 噪声 + 量化，物理一致 → 缩小 Simu-to-Real gap。配 **Eq.(2)** 的退化式（静态公式图）。
+   - **② Generative unfolding（重建过程展开）** — 图 `RealCASSI5` 面板 (a) + (b)。
+     讲清：把重建展开为多阶段，交替"可学习投影 ↔ 混合先验 prox"；早期靠 measurement prior 恢复粗结构、中期引入 diffusion 结构先验、后段 PGSF 融合；coarse-to-fine + UPO（DPO 式，用中间输出当负例、GT 为正例、末级当锚点）逐步强化。配 **Eq.(5)** 交替优化式（静态公式图）。UPO 仅用文字 + Eq.(5) 说明，**不单独配图**（本轮不做 Ablation）。
+   - **③ Network & modules（网络总览）** — 图 `RealCASSI5` 面板 (c) + 物理结构先验（HSI2RGB→VAE→1-step SD→sRGB2HSI）。
+     讲清：PGSF 用物理编码 mask 当"编码强度图"，做 spatial/spectral calibration 再 fusion，平衡 measurement 保真与 SD 结构细节；one-step SD 提供强结构先验，无多步采样开销。
+6. **Real-world vs Simulated Results（结果）**：
+   - `simu_aaai`（benchmark：sRGB + 3 波长）、`real_aaai`（真实场景：sRGB + 3 波长）。
+   - **滑块×2（真实场景）**：
+     - 滑块 A：`real_aaai` 单场景（doll）sRGB，**PSRSCI(ICLR'25) ↔ Ours**。
+     - 滑块 B：`Sup_vis_eccv_toy_1` 里同一真实场景的单波长，**DAUHST ↔ Ours**（toy 图每个是一场景 × 各方法列）。
+     - 标签只写方法名与年份，**不写"最强基线"**（PSRSCI 仅 baseline 平均 PSNR 最高，SSIM/SAM 并非最好）。
+   - **单波长细化对比**：附录 `Sup_vis_eccv_smu_l_1..4`（benchmark）与 `Sup_vis_eccv_toy_1..4`（真实）放入"More wavelength-wise results"网格/折叠区（滑块 B 用过的 toy 图可同时在此复用）。
+7. **Benchmark（RealCASSI-Benchmark）**：
+   - `Sup_bench_now`（`Sup_vis_bench_now2`：旧 benchmark 的测量长什么样，说明"只有压缩退化"）。
+   - `Sup_rgb_bench_com`（GT：旧 256 crop vs 我们 512 crop，同场景更清晰）。
+   - `Sup_vis_realcassi_ben2`（3 行：GT / 旧 pipeline 测量 / 旧 real-deg 模拟 / 我们的测量）。
+   - **滑块×3**：旧 compression-only 测量 ↔ 我们 RealCASSI-Benchmark 测量（从 `Sup_vis_realcassi_ben2` 的第 2 行与第 4 行按等宽 tile 裁同场景）。
+   - **结果表**：Table 1 的 **Average 列**（PSNR/SSIM/SAM，9 方法 + Ours）做成 HTML 表；并在表下注明"完整 10 场景逐列结果见论文 PDF"。
+8. **NR-IQA 指标表**（真实数据）：LIQE/MUSIQ/MANQA 等，HTML 小表。
+9. **BibTeX** + **Footer**（沿用参考站结构；右下角注明"template adapted from ProPainter/Any-to-Bokeh"）。
+
+> 用户已定：**本轮不做 Ablation 小节**（后续想要再加）。因此 UPO 只在创新②用文字 + Eq.(5) 说明，不单独配图。
+
+### 视觉草图（结果区，方案 C）
+
+```
+[ 大图 real_aaai：sRGB + 3 波长 × 10 方法（全宽） ]
+[ 滑块×2 ]  PSRSCI |← 拖动 →| Ours   (sRGB 单栏)
+--------------------------------------------------
+Benchmark
+[ 大图 Sup_rgb_bench_com（GT 清晰度对比）]
+[ 滑块×3 ]  旧测量 |← 拖动 →| 我们测量（同场景 tile）
+[ HTML 结果表：Average PSNR/SSIM/SAM ]
+```
+
+## 6. 素材映射（PDF → PNG → 区块）
+
+> 统一流程：读 PDF 内容 bbox → 紧裁 → 300 DPI 栅格化 → PNG（对超大图可 240 DPI）。全部写入 `assets/images/`。面板裁剪坐标写死在脚本里，生成后**逐张目检**（尺寸 + 视觉）再进页面。
+
+| 输出 PNG | 源 PDF | 处理 | 用于 |
+|---|---|---|---|
+| `teaser.png` | Teaser3 | 全图紧裁 | 首图 |
+| `pipeline.png` | pipeline3 | 全图紧裁 | 创新① |
+| `net_overview.png` | RealCASSI5 | 裁面板 (a) | 创新②③ |
+| `net_projection.png` | RealCASSI5 | 裁面板 (b) | 创新② |
+| `net_pgsf.png` | RealCASSI5 | 裁面板 (c) | 创新③ |
+| `net_prior.png` | RealCASSI5 | 裁"Physics Structural Prior"横条 | 创新③ |
+| `res_simu.png` | simu_aaai | 全图紧裁 | 结果 |
+| `res_real.png` | real_aaai | 全图紧裁 | 结果 |
+| `bench_gt.png` | Sup_rgb_bench_com | 全图紧裁 | Benchmark |
+| `bench_cmp.png` | Sup_vis_realcassi_ben2 | 全图紧裁 | Benchmark |
+| `bench_now.png` | Sup_vis_bench_now2 | 全图紧裁 | Benchmark |
+| `wl_simu_1..4.png` | Sup_vis_eccv_smu_l_1..4 | 全图紧裁（A4 页，按内容 bbox） | 单波长对比 |
+| `toy_1..4.png` | Sup_vis_eccv_toy_1..4 | 全图紧裁 | 单波长对比（滑块 B 复用） |
+| `slide_bench_existing_s{k}.png` / `slide_bench_ours_s{k}.png` | Sup_vis_realcassi_ben2 | 第2/第4行按 10 等分列裁同场景 | 滑块 |
+| `slide_real_psrsci.png` / `slide_real_ours.png` | real_aaai | 首行 sRGB 按 10 等分列裁（PSRSCI 列 vs Ours 列） | 滑块 A |
+| `slide_toy_dauhst.png` / `slide_toy_ours.png` | Sup_vis_eccv_toy_1 | 选一波长，按方法列裁（DAUHST vs Ours） | 滑块 B |
+
+- 场景下标 k 取能看出差异的 2–3 个（如 mug、pattern、crayons），脚本生成后目检定下标。
+- 等分列裁剪：先按内容 bbox 紧裁版计算每列宽，避免把留白算进去。
+
+## 7. 交互（twentytwenty）实现
+
+- 复用参考站 `assets/js/jquery.event.move.js` + `jquery.twentytwenty.js` + `twentytwenty.css`。
+- 每对滑块两张图必须**同像素尺寸**（由同一等分列裁剪保证）。
+- 2 个真实场景滑块 + 3 个 benchmark 测量滑块；其余全是静态大图/网格，不做无意义的拖动。
+
+## 8. 技术实现
+
+- **模板/样式**：复制参考站 `bulma.min.css`、`bulma-carousel.min.css`、`bulma-slider.min.css`、`fontawesome.all.min.css` + `webfonts/`、`index.css`、`style.css`、`twentytwenty.css` 到本地 `assets/`。
+- **JS 本地化**：复制 bulma-carousel/slider、twentytwenty、event.move；**jQuery 下载到本地**（参考站走 CDN，断网会挂）。
+- **字体**：不引 Google Fonts；用系统字体栈近似（`"Google Sans","Noto Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif`），确保离线一致。
+- **公式**：不引入 MathJax 运行时（离线字体依赖重）。**Eq.(4) 退化式、Eq.(5) 交替优化式**用项目 LaTeX 编译成 PNG（`tectonic` 已装），紧裁后作静态 `<img>`；失败则退回 HTML/CSS 排版。
+- **表格**：结果表、NR-IQA 表用 HTML（可横向滚动），数字逐字校对论文。
+- **构建脚本** `scripts/build_assets.py`（PyMuPDF + PIL）：
+  1. 按第 6 节映射导出所有 PNG（含面板/等分列裁剪）；
+  2. 打印 manifest（文件、尺寸、是否近全白/空白），供目检；
+  3. 可重复运行，幂等覆盖。
+- **目录**
+  ```
+  realcassi-web/
+    index.html
+    docs/design.md
+    scripts/build_assets.py
+    assets/css/...  assets/js/...  assets/webfonts/...
+    assets/images/*.png     assets/pdf/AAAI2027_RealCASSI_arxiv.pdf
+  ```
+
+## 9. 验证（完成判定）
+
+- `file://` 直接打开 `index.html`（断网）无报错、无外链请求失败导致的样式崩坏；滑块可拖、carousel 可切换。
+- 所有图片无大块白边、无裁歪；滑块两张图对齐。
+- 数字、作者、单位、摘要与论文一致。
+- Chrome headless 截图整页，逐屏目检（可复用本机 Chrome for Testing + puppeteer 的既有做法）。
+
+## 10. 留给用户确认 / 后续
+
+- **链接**：arXiv URL、Code 仓库 URL —— **用户已定：先留空**（不渲染或置灰占位，不填假链接）。
+- **Ablation 小节**：用户已定本轮不做。
+- 文案（TL;DR、各创新段落）先由我按论文起草，你可改。
+- 本轮只做本地预览；部署（GitHub Pages 等）另开任务。
+
+## 11. 留给构建者的自由
+
+- 具体排版间距、图片最大宽度、carousel 每屏张数、移动端断点。
+- 复印件的措辞润色（不改事实）。
+- 滑块最终选哪 2–3 个场景（以"差异肉眼可辨且裁剪对齐"为准）。
+## Revision 2026-12-02 (v2)
+
+- Method ①: show the conventional (ideal) CASSI model **and** our pipeline equation, with new degradation terms in blue (image `eq_pipelines.png`).
+- Merge innovations ② and ③ into one section using the **full** `RealCASSI5` figure (no panel splitting, `net_full.png`), keeping Eq. (5).
+- Results: five left/right sliders on the five Teaser3 real-world scenes; each scene pairs Ours against a different baseline (TSA-Net, CST, DAUHST, PADUT, PSRSCI). `res_simu`/`res_real` and the wavelength gallery were removed from the page.
+- Benchmark: the measurement comparison big figure (`bench_cmp.png`) now precedes ten per-scene sliders (Conventional ↔ Ours) laid out in two columns, followed by the average results table and NR-IQA.
+- Sliders derive their aspect ratio at load time from the last image, then initialize.
+## Revision 2026-12-02 (v3): native result files instead of PDF crops
+
+- The five real-world sliders no longer slice `Teaser3.pdf`; `scripts/build_real_assets.py`
+  now reads the raw 660×660 renderings (`Final/CVPR_Results/Real_World_RGB/*/k.png`,
+  `Final/Real/PSRSCI/sceneK.png`), applies one shared 600 px centred crop per scene,
+  writes 560 px WebP tiles (`real_s{K}_{method}.webp`, ~20–35 KB each). Rationale:
+  the PDF crops were resampled and slightly soft; the native files are the actual data.
+- Baseline per scene is now TSA-Net, SSR, DAUHST, PADUT, PSRSCI. CST was dropped:
+  `Final/Real/CST-L/CST-L/cst_pred_scene0*.png` is a different, spatially corrupt
+  export (scene 3 upside down) that does not match the paper's CST column, so it must
+  not be presented as CST. The paper figure `teaser.png` still shows the full ten-method
+  comparison including CST.
+- Figures that only exist as PDFs (teaser, pipeline, network, equations, benchmark)
+  stay rasterised, but `scripts/slim_assets.py` caps them at 2200 px wide
+  (20.7 MB → 7.9 MB) and the paper PDF was losslessly recompressed (37 MB → 19 MB).
+- Unused figures (`teaser_s*`, `slide_*`, `res_*`, `toy_*`, `wl_simu_*`, `net_*` panels,
+  `bench_gt/bench_now`, `_debug_*`) moved out of `assets/images` (kept in `.cache/`,
+  which is git-ignored).
+- `scripts/check_page.mjs` replaces the macOS-only puppeteer path: it drives Chrome over
+  the DevTools protocol, asserts 15 initialised sliders, no broken images, no console
+  error and no mobile overflow, and writes `.cache/shots/{desktop,mobile}.png`.
+- Deployment scaffolding added: `.nojekyll`, `.gitignore`, `README.md` with the GitHub
+  Pages steps.
+## Revision 2026-12-02 (v4): paper's own Table 1, sliders regrouped
+
+- The results table is no longer re-typed in HTML. `scripts/build_table_figure.py`
+  renders Table 1 (10 scenes + Average, with the red/pink and blue/cyan
+  best/second-best highlights) from the paper PDF at 450 dpi into `table1.png`
+  (3167×1595). The caption now carries the paper's own table caption. Clicking the
+  table opens the full-size image; on narrow screens it pans inside `.table-scroll`
+  (min-width 720 px) instead of shrinking to an unreadable width. The HTML table with
+  just the averages was removed — the image is the paper's original.
+- The ten benchmark measurement sliders moved from the Benchmark section to directly
+  below the real-world sliders, under a new `Measurement comparisons` heading, so both
+  interactive blocks are visible before the teaser figure. The Benchmark section now
+  keeps the measurement figure (`bench_cmp.png`), Table 1 and the NR-IQA table.
+- `check_page.mjs` gained `SHOT_SELECTOR=<css selector>` to crop a single element from
+  the emulated viewport (used to verify the mobile table panning).
+- NR-IQA numbers were re-checked against Table 3 of the paper; the HTML table matches
+  digit for digit and stays as HTML because it is short and fits any screen.
