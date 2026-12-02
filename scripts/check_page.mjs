@@ -167,6 +167,35 @@ async function main() {
   const mshot = await send('Page.captureScreenshot', { captureBeyondViewport: true, format: 'png' });
   writeFileSync(join(SHOTS, 'mobile.png'), Buffer.from(mshot.data, 'base64'));
 
+  // Navigation and the wavelength viewer are JS-driven; exercise both.
+  const ui = (await send('Runtime.evaluate', {
+    expression: `(async () => {
+      const nav = document.querySelectorAll('.sitenav a[href^="#"]').length;
+      const tabs = document.querySelectorAll('.wl-tab');
+      const strip = document.getElementById('wl-strip');
+      const img = document.getElementById('wl-image');
+      if (!tabs.length || !strip || !img) return { nav, ok: false };
+      tabs[1].click();
+      await new Promise(r => setTimeout(r, 60));
+      const scene3 = [...strip.querySelectorAll('button')].find(b => b.textContent.trim() === 'Scene 3');
+      if (scene3) scene3.click();
+      await new Promise(r => setTimeout(r, 80));
+      return { nav, ok: true, src: img.getAttribute('src'),
+               caption: (document.getElementById('wl-caption') || {}).textContent || '',
+               buttons: strip.querySelectorAll('button').length };
+    })()`,
+    awaitPromise: true,
+    returnByValue: true,
+  })).result.value;
+  console.log('ui:', JSON.stringify(ui));
+  if (!ui.nav || ui.nav < 6) bad(`navigation has ${ui.nav || 0} links, expected >= 6`);
+  if (!ui.ok) bad('wavelength viewer elements missing');
+  else {
+    if (!/wl_real_3\.webp$/.test(ui.src || '')) bad(`wavelength viewer did not switch to real scene 3 (src=${ui.src})`);
+    if (ui.buttons !== 4) bad(`wavelength viewer shows ${ui.buttons} scene buttons, expected 4`);
+    if (!/real-world scene 3/.test(ui.caption)) bad(`wavelength caption not updated: ${ui.caption.trim()}`);
+  }
+
   // Optional: crop one element (CSS selector from SHOT_SELECTOR) in the current viewport.
   if (process.env.SHOT_SELECTOR) {
     const sel = JSON.stringify(process.env.SHOT_SELECTOR);

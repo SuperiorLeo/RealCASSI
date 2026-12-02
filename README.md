@@ -29,11 +29,13 @@ docs/                      design notes
 | Benchmark measurement sliders | `bench_s{K}_{existing,ours}.png` | tiles sliced from the paper's benchmark figure (`Sup_vis_realcassi_ben2`) |
 | Table 1 | `table1.png` | the published table, re-rendered from the paper PDF at 450 dpi (vector content, so it is a fresh rasterisation rather than a screenshot) |
 | Real-world qualitative figure | `res_real.png` | `Fig/real_aaai.pdf` (sRGB + 466.0/594.5/648.0 nm bands), 2200 px |
+| Wavelength viewer | `wl_simu_{1..4}.webp`, `wl_real_{1..4}.webp` | `Fig/Sup_vis_eccv_smu_l_*.pdf` and `Fig/Sup_vis_eccv_toy_*.pdf`, rendered at 1500 px (one image is shown at a time) |
 | Teasers / method / equations | `teaser.png`, `pipeline.png`, `net_full.png`, `eq_pipelines.png`, `bench_cmp.png` | rasterised from the paper figures (no native source exists) |
 
 Page order: reference RGB → real-world reconstruction sliders → synthetic-pipeline
 measurement sliders → teaser figure → abstract → method (challenge → solution) →
-benchmark (measurement figure, Table 1) → NR-IQA (table + real-world figure).
+benchmark (measurement figure, Table 1) → NR-IQA (table + real-world figure) →
+wavelength viewer → BibTeX. A sticky top navigation jumps to each section.
 
 Captions follow one convention: a **bold label**, a colon, then regular text
 (`**Reference**: …`, `**Pipeline comparison**: …`, `**Our solution**: …`).
@@ -56,6 +58,9 @@ corrupt (scene 3 is upside down) and does not match the CST column of the paper.
 ```bash
 # real-world tiles (needs Pillow)
 python scripts/build_real_assets.py --repo <path to R01_AAAI-RealCASSI>
+
+# single-wavelength figures for the tab viewer (needs PyMuPDF + Pillow)
+python scripts/build_appendix_assets.py --figdir <.../AAAI2027_RealCASSI_arxiv/Fig>
 
 # cap the PDF-derived figures at 2200 px wide (needs Pillow)
 python scripts/slim_assets.py

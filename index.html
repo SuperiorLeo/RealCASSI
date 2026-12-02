@@ -16,8 +16,10 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/twentytwenty.css">
   <style>
+    html { scroll-behavior: smooth; }
+    section[id], div[id] { scroll-margin-top: 56px; }
     body { font-family: "Google Sans", "Noto Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    .hr { width: 100%; height: 1px; margin: 48px 0; background-color: #d6dbdf; }
+    .hr { width: 100%; height: 1px; margin: 34px 0; background-color: #d6dbdf; }
     img { max-width: 100%; height: auto; }
     figure.fig { margin: 1.2rem auto; text-align: center; }
     figure.fig img { width: 100%; }
@@ -44,11 +46,38 @@
     table.results tr.ours td { font-weight: 700; background: #fce4ec; }
     .best { background: #fce4ec; color: #c62828; font-weight: 700; }
     @media (max-width: 768px) { .figcap { font-size: .82rem; } }
+    @media (max-width: 600px) { .title.publication-title { font-size: 1.5rem; line-height: 1.28; } }
+    .sitenav { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.95); border-bottom: 1px solid #ececec; }
+    .sitenav-inner { width: -moz-fit-content; width: fit-content; max-width: 100%; margin: 0 auto; display: flex; align-items: center; gap: .15rem; padding: .3rem 1rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .sitenav-inner::-webkit-scrollbar { display: none; }
+    .sitenav a { font-size: .8rem; color: #555; padding: .28rem .6rem; border-radius: 999px; text-decoration: none; }
+    .sitenav a:hover { background: #f3f3f3; color: #111; }
+    .sitenav a.is-active { background: #363636; color: #fff; }
+    .sitenav .brand { font-weight: 700; color: #111; margin-right: .35rem; }
+    .wl-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 .85rem; }
+    .wl-tab { font: inherit; font-size: .9rem; padding: .38rem .95rem; border: 1px solid #dbdbdb; background: #fff; color: #4a4a4a; border-radius: 999px; cursor: pointer; }
+    .wl-tab:hover { border-color: #b5b5b5; }
+    .wl-tab.is-active { background: #363636; border-color: #363636; color: #fff; }
+    .wl-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+    .wl-strip button { font: inherit; font-size: .82rem; padding: .3rem .8rem; border-radius: 999px; border: 1px solid #e3e3e3; background: #fafafa; color: #4a4a4a; cursor: pointer; }
+    .wl-strip button.is-active { background: #ffe082; border-color: #ffd54f; color: #4a3b00; }
   </style>
 </head>
 <body>
 
-<section class="hero">
+<nav class="sitenav" aria-label="Section navigation">
+  <div class="sitenav-inner">
+    <a class="brand" href="#top">RealCASSI</a>
+    <a href="#comparisons">Comparisons</a>
+    <a href="#method">Method</a>
+    <a href="#benchmark">Benchmark</a>
+    <a href="#nriqa">NR-IQA</a>
+    <a href="#appendix">Wavelengths</a>
+    <a href="#BibTeX">BibTeX</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
   <div class="hero-body">
     <div class="container is-max-desktop head">
       <div class="columns is-centered">
@@ -66,7 +95,7 @@
 
           <div class="is-size-5 publication-authors">
             <span class="author-block"><sup>1</sup>Xidian University,</span>
-            <span class="author-block"><sup>2</sup>vivo Mobile Communication Co., Ltd.</span>
+            <span class="author-block"><sup>2</sup>vivo BlueImage Lab, vivo Mobile Communication Co., Ltd., China</span>
           </div>
 
           <p class="is-size-6" style="margin-top:.4rem;"><sup>*</sup>Equal contribution. &nbsp; <sup>&dagger;</sup>Corresponding author.</p>
@@ -110,7 +139,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="comparisons">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
@@ -172,7 +201,7 @@
   </div>
 </section>
 
-<section class="section" style="padding-top:1rem;">
+<section class="section">
   <div class="container is-max-desktop">
     <figure class="fig">
       <img src="assets/images/teaser.png" alt="Real-world reconstruction comparisons across methods">
@@ -198,7 +227,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="method">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
@@ -247,7 +276,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="benchmark">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
@@ -261,7 +290,7 @@
       </p>
     </div>
 
-    <figure class="fig">
+    <figure class="fig" style="margin-top:1.4rem;">
       <img src="assets/images/bench_cmp.png" alt="Ground truth, conventional measurements, and RealCASSI-Benchmark measurements">
       <figcaption class="figcap">
         <strong>Measurement comparison</strong>: ground truth, measurements under the existing compression-only and real-world-degradation simulators, and measurements under our RealCASSI-Benchmark pipeline.
@@ -283,7 +312,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="nriqa">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
@@ -317,6 +346,28 @@
   </div>
 </section>
 
+<section class="section" id="appendix">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Wavelength-wise Comparisons</h2>
+        <p class="figcap" style="text-align:center; margin-bottom:.4rem;"><strong>Single bands</strong>: seven wavelengths from 453.5 nm to 481.5 nm for every method, one scene at a time. Choose a set and a scene; click the figure to open it full size.</p>
+      </div>
+    </div>
+    <div class="wl-tabs" role="tablist" aria-label="Result set">
+      <button class="wl-tab is-active" data-group="simu" role="tab" aria-selected="true">Simulated (RealCASSI-Benchmark)</button>
+      <button class="wl-tab" data-group="real" role="tab" aria-selected="false">Real-world scenes</button>
+    </div>
+    <div class="wl-strip" id="wl-strip" role="group" aria-label="Scene"></div>
+    <figure class="fig">
+      <a id="wl-link" href="assets/images/wl_simu_1.webp" target="_blank" rel="noopener noreferrer">
+        <img id="wl-image" src="assets/images/wl_simu_1.webp" alt="Single-wavelength comparisons for one scene">
+      </a>
+      <figcaption class="figcap" id="wl-caption"><strong>Wavelength comparison</strong>: bands 453.5&ndash;481.5 nm on scene 1 of RealCASSI-Benchmark.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title is-3">BibTeX</h2>
@@ -332,9 +383,7 @@
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">
-      <a class="icon-link" href="assets/pdf/AAAI2027_RealCASSI_arxiv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Paper PDF">
-        <i class="fas fa-file-pdf"></i>
-      </a>
+      <p><a href="assets/pdf/AAAI2027_RealCASSI_arxiv.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a></p>
     </div>
     <div class="columns is-centered">
       <div class="column is-8">
@@ -365,6 +414,85 @@
       });
       $('.twentytwenty-container').twentytwenty();
     });
+  </script>
+  <script>
+    // Wavelength viewer: one image at a time, grouped by result set and scene.
+    (function () {
+      var sets = {
+        simu: { prefix: 'wl_simu_', caption: 'scene {k} of RealCASSI-Benchmark' },
+        real: { prefix: 'wl_real_', caption: 'real-world scene {k}' }
+      };
+      var group = 'simu';
+      var scene = 1;
+      var strip = document.getElementById('wl-strip');
+      var img = document.getElementById('wl-image');
+      var link = document.getElementById('wl-link');
+      var cap = document.getElementById('wl-caption');
+      if (!strip || !img) { return; }
+
+      function paintStrip() {
+        strip.innerHTML = '';
+        for (var k = 1; k <= 4; k++) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = 'Scene ' + k;
+          b.className = k === scene ? 'is-active' : '';
+          b.setAttribute('aria-pressed', k === scene ? 'true' : 'false');
+          b.dataset.scene = k;
+          b.addEventListener('click', function () {
+            scene = Number(this.dataset.scene);
+            update();
+          });
+          strip.appendChild(b);
+        }
+      }
+
+      function update() {
+        var src = 'assets/images/' + sets[group].prefix + scene + '.webp';
+        if (img.getAttribute('src') !== src) { img.src = src; }
+        link.setAttribute('href', src);
+        img.alt = 'Single-wavelength comparisons, ' + sets[group].caption.replace('{k}', scene);
+        cap.innerHTML = '<strong>Wavelength comparison</strong>: bands 453.5&ndash;481.5 nm on ' +
+          sets[group].caption.replace('{k}', scene) + '.';
+        paintStrip();
+        var tabs = document.querySelectorAll('.wl-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var on = tabs[i].dataset.group === group;
+          tabs[i].classList.toggle('is-active', on);
+          tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+      }
+
+      var tabs = document.querySelectorAll('.wl-tab');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', function () {
+          group = this.dataset.group;
+          update();
+        });
+      }
+      paintStrip();
+    })();
+
+    // Sticky navigation: highlight the section currently in the middle of the viewport.
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('.sitenav a[href^="#"]'));
+      var targets = [];
+      links.forEach(function (a) {
+        var el = document.getElementById(a.getAttribute('href').slice(1));
+        if (el) { targets.push(el); }
+      });
+      if (!targets.length || !('IntersectionObserver' in window)) { return; }
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) { return; }
+          var id = '#' + e.target.id;
+          links.forEach(function (l) {
+            l.classList.toggle('is-active', l.getAttribute('href') === id);
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      targets.forEach(function (t) { spy.observe(t); });
+    })();
   </script>
 </body>
 </html>

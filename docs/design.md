@@ -272,3 +272,21 @@ Benchmark
   2200 px by `slim_assets.py` (3.3 MB → 1.2 MB).
 - Fixed the BibTeX block: Bulma's `.content pre` clipped the long title line, so the
   page now wraps it (`white-space: pre-wrap; overflow-x: visible`).
+## Revision 2026-12-02 (v10): navigation, wavelength viewer, spacing pass
+
+- **Sticky top navigation** (`nav.sitenav`): RealCASSI · Comparisons · Method ·
+  Benchmark · NR-IQA · Wavelengths · BibTeX. `position: sticky`, horizontally
+  scrollable on narrow screens, and an IntersectionObserver highlights the section in
+  view; `scroll-margin-top` keeps headings clear of the bar.
+- **Wavelength viewer** section before BibTeX: tabs *Simulated (RealCASSI-Benchmark)* /
+  *Real-world scenes*, a Scene 1–4 switch, and one large figure at a time
+  (`wl_simu_{1..4}.webp`, `wl_real_{1..4}.webp`, 1500 px, ~240–350 KB each, rendered by
+  `build_appendix_assets.py`). One image loads instead of eight, and clicking opens it
+  full size. `check_page.mjs` now clicks through the tabs and asserts the image and
+  caption change.
+- **Spacing pass**: removed the ad-hoc `padding-top` on the teaser section so section
+  rhythm is uniform; reduced the `.hr` margin to 34 px; added breathing room between
+  the benchmark paragraph and its figure; the mobile H1 drops to 1.5 rem (was 2.5 rem,
+  which wrapped to ten lines at 390 px); the footer's 16 px icon became a text link.
+- Affiliation line now reads *vivo BlueImage Lab, vivo Mobile Communication Co., Ltd.,
+  China*.
