@@ -346,7 +346,7 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Wavelength-wise Comparisons</h2>
-        <p class="figcap" style="text-align:center; margin-bottom:.4rem;"><strong>Single bands</strong>: seven wavelengths from 453.5 nm to 481.5 nm for every method, one scene at a time. Choose a set and a scene; click the figure to open it full size.</p>
+        <p class="figcap" style="text-align:center; margin-bottom:.4rem;"><strong>Single bands</strong>: every method, including the sRGB row, at seven wavelengths from 453.5 nm to 481.5 nm, one scene per figure. Pick a set and a scene below; click the figure to open it full size.</p>
       </div>
     </div>
     <div class="wl-tabs" role="tablist" aria-label="Result set">
@@ -356,9 +356,9 @@
     <div class="wl-strip" id="wl-strip" role="group" aria-label="Scene"></div>
     <figure class="fig">
       <a id="wl-link" href="assets/images/wl_simu_1.webp" target="_blank" rel="noopener noreferrer">
-        <img id="wl-image" src="assets/images/wl_simu_1.webp" alt="Single-wavelength comparisons for one scene">
+        <img id="wl-image" src="assets/images/wl_simu_1.webp" alt="Single-wavelength comparisons, RealCASSI-Benchmark scene 1">
       </a>
-      <figcaption class="figcap" id="wl-caption"><strong>Wavelength comparison</strong>: bands 453.5&ndash;481.5 nm on scene 1 of RealCASSI-Benchmark.</figcaption>
+      <figcaption class="figcap" id="wl-caption"><strong>Source</strong>: RealCASSI-Benchmark, scene 1.</figcaption>
     </figure>
   </div>
 </section>
@@ -414,8 +414,8 @@
     // Wavelength viewer: one image at a time, grouped by result set and scene.
     (function () {
       var sets = {
-        simu: { prefix: 'wl_simu_', caption: 'scene {k} of RealCASSI-Benchmark' },
-        real: { prefix: 'wl_real_', caption: 'real-world scene {k}' }
+        simu: { prefix: 'wl_simu_' },
+        real: { prefix: 'wl_real_' }
       };
       var group = 'simu';
       var scene = 1;
@@ -424,6 +424,12 @@
       var link = document.getElementById('wl-link');
       var cap = document.getElementById('wl-caption');
       if (!strip || !img) { return; }
+
+      function sourceName() {
+        return group === 'simu'
+          ? 'RealCASSI-Benchmark, scene ' + scene
+          : 'real-world scene ' + scene;
+      }
 
       function paintStrip() {
         strip.innerHTML = '';
@@ -446,9 +452,8 @@
         var src = 'assets/images/' + sets[group].prefix + scene + '.webp';
         if (img.getAttribute('src') !== src) { img.src = src; }
         link.setAttribute('href', src);
-        img.alt = 'Single-wavelength comparisons, ' + sets[group].caption.replace('{k}', scene);
-        cap.innerHTML = '<strong>Wavelength comparison</strong>: bands 453.5&ndash;481.5 nm on ' +
-          sets[group].caption.replace('{k}', scene) + '.';
+        img.alt = 'Single-wavelength comparisons, ' + sourceName();
+        cap.innerHTML = '<strong>Source</strong>: ' + sourceName() + '.';
         paintStrip();
         var tabs = document.querySelectorAll('.wl-tab');
         for (var i = 0; i < tabs.length; i++) {

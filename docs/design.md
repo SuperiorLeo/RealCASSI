@@ -314,3 +314,12 @@ Benchmark
 - Navigation gained **Abstract** (`#abstract`), between Comparisons and Method.
 - Page height 9144 → 8949 px; measured with `MEASURE_SELECTOR` in `check_page.mjs`,
   which prints element boxes and the gaps between them.
+## Revision 2026-12-02 (v13): one description for the wavelength viewer
+
+- The section text no longer mixes the explanation with state-dependent wording. The
+  paragraph is now the single description of the whole block — *every method, including
+  the sRGB row, at seven wavelengths 453.5–481.5 nm, one scene per figure; pick a set
+  and a scene below* — and does not change when the user switches.
+- Only the figure caption follows the selection, and it now states the source alone:
+  `**Source**: RealCASSI-Benchmark, scene 1.` / `**Source**: real-world scene 3.`
+  (previously it repeated the wavelength range, duplicating the paragraph above).
