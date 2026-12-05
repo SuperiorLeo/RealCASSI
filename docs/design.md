@@ -323,3 +323,15 @@ Benchmark
 - Only the figure caption follows the selection, and it now states the source alone:
   `**Source**: RealCASSI-Benchmark, scene 1.` / `**Source**: real-world scene 3.`
   (previously it repeated the wavelength range, duplicating the paragraph above).
+## Revision 2026-12-05 (v14): arXiv is the canonical paper, Code is live
+
+- The **Paper** button and the footer's *Paper (PDF)* link are gone, and
+  `assets/pdf/AAAI2027_RealCASSI_arxiv.pdf` (19 MB) is deleted from the repository.
+  arXiv will be the single canonical copy, so there is no second PDF to keep in sync —
+  which also brings the published site from ~30 MB to ~10 MB.
+- The hero now has two links: a disabled **arXiv (soon)** placeholder and a live
+  **Code** button pointing at <https://github.com/vivoCameraResearch/RealCASSI>.
+  The footer's PDF icon/link became *Code on GitHub*.
+- When the arXiv identifier exists, swap the placeholder span for an anchor; nothing
+  else on the page references a local PDF any more (the v5 note about the PDF title no
+  longer applies).

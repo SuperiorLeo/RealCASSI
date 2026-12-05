@@ -15,10 +15,14 @@ index.html                 the whole page
 assets/css, assets/js      Bulma + twentytwenty, vendored
 assets/webfonts            Font Awesome, vendored
 assets/images              figures and comparison tiles
-assets/pdf                 paper PDF (lossless-recompressed, 37 MB -> 19 MB)
 scripts/                   asset builders and the page checker
 docs/                      design notes
 ```
+
+The paper PDF is deliberately **not** in this repository: the page links arXiv instead
+(the local PDF was removed on 2026-12-05). arXiv stays a placeholder button until its
+identifier exists; the Code button points at
+<https://github.com/vivoCameraResearch/RealCASSI>.
 
 ## Images: where each one comes from
 
@@ -107,7 +111,7 @@ known.
 
 ## Notes
 
-- The paper PDF is the losslessly recompressed copy (19 MB). Keep the original 37 MB
-  file out of the repository; GitHub rejects nothing at that size but the page gets
-  much slower to browse.
-- `arXiv` and `Code` buttons are disabled placeholders until those links exist.
+- No paper PDF is shipped: arXiv is the canonical copy. To add the link, replace the
+  disabled `arXiv (soon)` span in `index.html` with an anchor to the abstract page
+  (and drop the same span from the footer if you want it there too).
+- The `Code` button already points at <https://github.com/vivoCameraResearch/RealCASSI>.
